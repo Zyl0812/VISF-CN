@@ -905,13 +905,93 @@ const FAPPAGES_LUCIA_CLIENT_VIP_RATES: [u32; AD_COUNT] = [
     450, // [9] Nico
 ];
 
+/// Lucia Fappages incoming client notification & listing mode (persisted in `mods.ini`):
+/// - `On` (0): online listing + periodic free-roam toast/sound pings
+/// - `Silent` (1, default): online listing, NO periodic toast/sound pings (accept manually on phone anytime)
+/// - `Off` (2): listing paused/offline, NO periodic pings
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum LuciaClientPingMode {
+    On = 0,
+    Silent = 1,
+    Off = 2,
+}
+
+impl LuciaClientPingMode {
+    #[inline]
+    pub const fn from_usize(v: usize) -> Self {
+        match v {
+            0 => Self::On,
+            2 => Self::Off,
+            _ => Self::Silent,
+        }
+    }
+
+    pub const fn labels() -> &'static [&'static str] {
+        &[
+            "打开（在线接单 + 弹窗推送）",
+            "只关闭弹窗（保留手机手动接单）",
+            "关闭（暂停接单且不推送）",
+        ]
+    }
+}
+
 static LUCIA_MODE: AtomicBool = AtomicBool::new(false);
 /// `true` = Lucia takes paying incall clients on Fappages (earns real cash);
 /// `false` = legacy "Hire Male Escorts" mode (Lucia pays cash).
 static LUCIA_CLIENT_MODE: AtomicBool = AtomicBool::new(true);
 static LUCIA_LISTING_TIER: AtomicU8 = AtomicU8::new(LuciaListingTier::Standard as u8);
+static LUCIA_CLIENT_PING_MODE: AtomicU8 = AtomicU8::new(LuciaClientPingMode::Silent as u8);
 static LAST_CLIENT_PING_MS: AtomicU64 = AtomicU64::new(0);
 static NEXT_CLIENT_PING_IDX: AtomicU32 = AtomicU32::new(1);
+
+#[inline]
+pub fn lucia_client_ping_mode() -> LuciaClientPingMode {
+    LuciaClientPingMode::from_usize(LUCIA_CLIENT_PING_MODE.load(Ordering::Acquire) as usize)
+}
+
+pub fn lucia_client_ping_mode_choice() -> usize {
+    lucia_client_ping_mode() as usize
+}
+
+pub fn set_lucia_client_ping_mode_choice(idx: usize) {
+    let mode = LuciaClientPingMode::from_usize(idx);
+    LUCIA_CLIENT_PING_MODE.store(mode as u8, Ordering::Release);
+    let cur_tier = lucia_listing_tier();
+    let new_tier = match mode {
+        LuciaClientPingMode::Off => LuciaListingTier::Paused,
+        LuciaClientPingMode::On | LuciaClientPingMode::Silent => {
+            if cur_tier == LuciaListingTier::Paused {
+                LuciaListingTier::Standard
+            } else {
+                cur_tier
+            }
+        }
+    };
+    if new_tier != cur_tier {
+        LUCIA_LISTING_TIER.store(new_tier as u8, Ordering::Release);
+        if is_lucia_mode() {
+            sync_roster_for_protagonist(true);
+        }
+    }
+    LAST_CLIENT_PING_MS.store(crate::now_ms(), Ordering::Release);
+    tracing::info!(
+        "intimacy/fappages: client ping mode -> {:?} (listing_tier={:?})",
+        mode,
+        new_tier
+    );
+}
+
+#[inline]
+pub fn should_send_ambient_client_ping(
+    client_mode_active: bool,
+    listing_tier: LuciaListingTier,
+    ping_mode: LuciaClientPingMode,
+) -> bool {
+    client_mode_active
+        && listing_tier != LuciaListingTier::Paused
+        && ping_mode == LuciaClientPingMode::On
+}
 
 #[inline]
 pub fn is_lucia_mode() -> bool {
@@ -2753,6 +2833,15 @@ pub fn tick() {
             crate::native_ui::KitchenChoice::Decline => LuciaListingTier::Paused,
         };
         LUCIA_LISTING_TIER.store(new_tier as u8, Ordering::Release);
+        match (new_tier, lucia_client_ping_mode()) {
+            (LuciaListingTier::Paused, _) => {
+                LUCIA_CLIENT_PING_MODE.store(LuciaClientPingMode::Off as u8, Ordering::Release);
+            }
+            (_, LuciaClientPingMode::Off) => {
+                LUCIA_CLIENT_PING_MODE.store(LuciaClientPingMode::Silent as u8, Ordering::Release);
+            }
+            _ => {}
+        }
         sync_roster_for_protagonist(is_lucia_mode());
         LAST_CLIENT_PING_MS.store(crate::now_ms(), Ordering::Release);
         crate::undress::request_toast("FAPPAGES 伴游发布", new_tier.status_label(), 4.0);
@@ -2760,8 +2849,11 @@ pub fn tick() {
     }
 
     // Periodic incoming Fappages client notification pings while Lucia's listing is Online in free-roam.
-    if is_lucia_client_mode_active()
-        && lucia_listing_tier() != LuciaListingTier::Paused
+    if should_send_ambient_client_ping(
+        is_lucia_client_mode_active(),
+        lucia_listing_tier(),
+        lucia_client_ping_mode(),
+    )
         && !is_cellphone_active()
         && !crate::is_scene_active()
         && !crate::native_ui::is_modal_open()
@@ -2929,5 +3021,35 @@ mod tests {
             classify_feed_event(EV_TYPE_ITEM_FOCUSED, FAPPAGES_AD_ID_BASE + 7, 0),
             FeedAction::FocusAd(7)
         );
+    }
+
+    #[test]
+    fn lucia_client_ping_mode_controls_ambient_pings_and_listing() {
+        assert_eq!(LuciaClientPingMode::labels().len(), 3);
+        assert!(should_send_ambient_client_ping(
+            true,
+            LuciaListingTier::Standard,
+            LuciaClientPingMode::On
+        ));
+        assert!(!should_send_ambient_client_ping(
+            true,
+            LuciaListingTier::Standard,
+            LuciaClientPingMode::Silent
+        ));
+        assert!(!should_send_ambient_client_ping(
+            true,
+            LuciaListingTier::Standard,
+            LuciaClientPingMode::Off
+        ));
+        assert!(!should_send_ambient_client_ping(
+            true,
+            LuciaListingTier::Paused,
+            LuciaClientPingMode::On
+        ));
+        assert!(!should_send_ambient_client_ping(
+            false,
+            LuciaListingTier::Standard,
+            LuciaClientPingMode::On
+        ));
     }
 }

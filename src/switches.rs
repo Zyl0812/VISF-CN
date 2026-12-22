@@ -99,6 +99,7 @@ pub struct ChoiceEntry {
     pub key: &'static str,
     pub label: &'static str,
     pub help: &'static str,
+    pub persist: bool,
     pub kind: ChoiceKind,
 }
 
@@ -158,6 +159,19 @@ pub fn register_choice(choice: Choice) {
         key: choice.key,
         label: choice.label,
         help: choice.help,
+        persist: false,
+        kind: ChoiceKind::Rust { values: choice.values, get: choice.get, set: choice.set },
+    });
+}
+
+/// Registers a mod's multi-value row whose selected index is loaded from and saved to `mods.ini`.
+pub fn register_persisted_choice(choice: Choice) {
+    register_choice_entry(ChoiceEntry {
+        group: choice.group,
+        key: choice.key,
+        label: choice.label,
+        help: choice.help,
+        persist: true,
         kind: ChoiceKind::Rust { values: choice.values, get: choice.get, set: choice.set },
     });
 }
@@ -177,15 +191,25 @@ pub fn register_c_choice(
         key,
         label,
         help,
+        persist: false,
         kind: ChoiceKind::C { values, get, set },
     });
 }
 
 fn register_choice_entry(entry: ChoiceEntry) {
     note_group(entry.group);
+    if entry.persist
+        && let Some(idx) = saved_choice_value(entry.key)
+        && idx < entry.values().len()
+    {
+        entry.set(idx);
+    }
     let mut list = CHOICES.lock().unwrap_or_else(|e| e.into_inner());
     if !list.iter().any(|c| c.key == entry.key) {
         list.push(entry);
+    }
+    if entry.persist {
+        start_saver();
     }
 }
 
@@ -218,6 +242,9 @@ pub fn set_choice(key: &str, index: usize) -> bool {
     if c.get() != index {
         c.set(index);
         tracing::info!("mod settings: {key} = {index}");
+        if c.persist {
+            wake_saver();
+        }
     }
     true
 }
@@ -336,12 +363,36 @@ fn saved_value(key: &str) -> Option<bool> {
     None
 }
 
+fn saved_choice_value(key: &str) -> Option<usize> {
+    let text = std::fs::read_to_string(ini_path()?).ok()?;
+    parse_saved_choice_value(&text, key)
+}
+
+fn parse_saved_choice_value(text: &str, key: &str) -> Option<usize> {
+    for line in text.lines() {
+        let line = line.trim();
+        if line.starts_with(';') || line.starts_with('#') {
+            continue;
+        }
+        if let Some((k, v)) = line.split_once('=')
+            && k.trim() == key
+        {
+            return v.trim().parse::<usize>().ok();
+        }
+    }
+    None
+}
+
 fn text() -> String {
     let mut out = String::from("; Mod Settings (pause menu > Mod Settings). 1 = on, 0 = off. Written by the game.\n");
+    let choices = CHOICES.lock().unwrap_or_else(|e| e.into_inner()).clone();
     for (group, list) in groups() {
         out.push_str(&format!("\n; {group}\n"));
         for s in list {
             out.push_str(&format!("{} = {}\n", s.key, u8::from(s.get())));
+        }
+        for c in choices.iter().filter(|c| c.persist && c.group == group) {
+            out.push_str(&format!("{} = {}\n", c.key, c.get()));
         }
     }
     out
@@ -414,5 +465,12 @@ mod tests {
             launcher_root_from_exe(larp_exe),
             Some(PathBuf::from(r"C:\Games\XboxTitle\test-builds\visf-fappages-test\Larp"))
         );
+    }
+
+    #[test]
+    fn persisted_choice_parses_numeric_index_from_ini() {
+        let ini = "; comment\nintimacy.enabled = 1\nintimacy.fappages_client_pings = 2\n";
+        assert_eq!(parse_saved_choice_value(ini, "intimacy.fappages_client_pings"), Some(2));
+        assert_eq!(parse_saved_choice_value(ini, "intimacy.missing"), None);
     }
 }

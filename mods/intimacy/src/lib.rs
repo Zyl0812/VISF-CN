@@ -2229,7 +2229,7 @@ fn env_on(name: &str) -> Option<bool> {
 }
 
 fn register_switches() {
-    use bbc_mods::switches::{Choice, Switch, register, register_choice};
+    use bbc_mods::switches::{Choice, Switch, register, register_choice, register_persisted_choice};
 
     register(Switch {
         group: "亲密互动",
@@ -2282,6 +2282,15 @@ fn register_switches() {
         ],
         get: fappages::lucia_fappages_mode_choice,
         set: fappages::set_lucia_fappages_mode_choice,
+    });
+    register_persisted_choice(Choice {
+        group: "亲密互动",
+        key: "intimacy.fappages_client_pings",
+        label: "Fappages 客人预约推送",
+        help: "控制卢西亚接单时的客人预约推送：打开（在线+弹窗）、只关闭弹窗（保留手机手动接单，默认）、关闭（暂停接单）。",
+        values: || fappages::LuciaClientPingMode::labels().iter().map(|&s| s.to_owned()).collect(),
+        get: fappages::lucia_client_ping_mode_choice,
+        set: fappages::set_lucia_client_ping_mode_choice,
     });
     register(Switch {
         group: "亲密互动",
