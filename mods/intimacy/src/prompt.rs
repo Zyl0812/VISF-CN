@@ -484,7 +484,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_SPEND_TIME,
             PRIMARY_Y_HASHES,
-            "Spend Time With Mandy",
+            "与曼迪共度时光",
             Some(0),
         );
         mgr.slots[1].ptr = create_and_register_slot(
@@ -492,7 +492,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_SEND_HOME,
             SECONDARY_X_HASHES,
-            "Send Mandy Home",
+            "送曼迪回家",
             Some(1),
         );
         mgr.slots[2].ptr = create_and_register_slot(
@@ -500,7 +500,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_PHONE_BOOK,
             PHONE_ACCEPT_HASHES,
-            "Text to Book",
+            "发短信预约",
             None,
         );
         mgr.slots[3].ptr = create_and_register_slot(
@@ -508,7 +508,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_FURNITURE,
             PRIMARY_Y_HASHES,
-            "Use Bed with Mandy",
+            "与曼迪在床互动",
             None,
         );
         mgr.slots[4].ptr = create_and_register_slot(
@@ -516,7 +516,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_CAR_PRIMARY,
             SECONDARY_X_HASHES,
-            "Use Front Seat with Mandy",
+            "与曼迪在前排座椅互动",
             None,
         );
         mgr.slots[5].ptr = create_and_register_slot(
@@ -524,7 +524,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_CAR_SECONDARY,
             CAR_SECONDARY_B_HASHES,
-            "Use Backseat with Mandy",
+            "与曼迪在后排座椅互动",
             None,
         );
         mgr.slots[6].ptr = create_and_register_slot(
@@ -532,7 +532,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_ESCORT_PRIMARY,
             PRIMARY_Y_HASHES,
-            "Dance on Pole",
+            "跳钢管舞",
             Some(0),
         );
         mgr.slots[7].ptr = create_and_register_slot(
@@ -540,7 +540,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_ESCORT_SECONDARY,
             SECONDARY_X_HASHES,
-            "Strip / Restore Outfit",
+            "脱衣 / 恢复服装",
             Some(1),
         );
         mgr.slots[8].ptr = create_and_register_slot(
@@ -548,7 +548,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_ESCORT_CANCEL,
             CAR_SECONDARY_B_HASHES,
-            "Stop Dancing",
+            "停止热舞",
             Some(2),
         );
         mgr.slots[9].ptr = create_and_register_slot(
@@ -556,7 +556,7 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             sys,
             PROMPT_ID_FLIRT,
             PRIMARY_Y_HASHES,
-            "Flirt",
+            "搭讪",
             None,
         );
     }

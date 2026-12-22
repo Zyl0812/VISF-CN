@@ -1,3 +1,9 @@
+# VISF-CN — VISF 完整简体中文汉化版 (WIP)
+
+> **简体中文汉化说明：** 本仓库 Fork 自 [`fxceless/VISF`](https://github.com/fxceless/VISF)，已完成全模块简体中文本地化，涵盖暂停菜单「模组设置」、按键绑定菜单、全部原生弹窗与操作提示、场景状态提示与镜头名称、夜店/街头搭讪多轮对话、陌生人通讯录、通讯录与 WhatUp! 聊天、Fappages 伴游（男女伴游及卢西亚接单模式）、Pester 交友（50 女 + 12 男档案与对话）、红心杰克脱衣舞俱乐部打工与 VIP 包厢、街头伴游与钢管舞/电臀舞、全部 15 个动作包（142 个姿势名）以及配套贴图补丁工具 GUI。所有动作包阶段分类与语音情绪识别均已适配中文标签并通过全套单元测试。
+
+---
+
 # VISF — VI Sex Framework (WIP)
 
 > **Work In Progress (WIP):** VISF is under active development. The current release supports **BOTH playable protagonists (Jason & Lucia — including Jason ↔ Lucia mutual intimacy & Character-Swapped Mandy & Vicki)**, the **Native Jack of Hearts Strip Club Job** (clock-in, solid stage unlock, real brass pole snapping with 9 grounded pole moves, off-stage tipping patrons, and fade-to-black 2F VIP booth private dances + VISF happy endings), **Club & Street Flirting ("Rizz")** with native rejection odds, **Real Crib Furniture** across **15 safehouses** (beds, couches, chairs, tables, and kitchen counters), **Public & Alley Walls** anywhere in Leonida, **Parked Car Sex & Open Pickup Truck Beds**, **Pester** (**50 women** with AI portraits for Jason / 12 men for Lucia), **Fappages** (10 female escorts for Jason / 10 male escorts for Lucia), **Contacts & WhatUp!** (Mandy & Lucia for Jason / 6 story males for Lucia), and **142 paired animations across 15 drop-in `.panim` packs**. **More partners, story hooks, animation packs, and customization options will be added in future updates.**

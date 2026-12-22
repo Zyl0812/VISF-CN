@@ -1,12 +1,12 @@
 {
   "id": "lucia_table_pleasure",
-  "name": "Lucia Table & Counter Pleasure (6 Positions)",
+  "name": "卢西亚桌台欢愉包（6 种）",
   "version": 1,
   "anchor_type": "table",
   "stages": [
     {
       "id": "01_table_romantic_kiss",
-      "label": "Counter Romantic Kiss",
+      "label": "吧台浪漫拥吻",
       "file": "01_table_romantic_kiss.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -26,7 +26,7 @@
     },
     {
       "id": "02_table_fingering",
-      "label": "Counter Fingering",
+      "label": "吧台指交前戏",
       "file": "02_table_fingering.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -46,7 +46,7 @@
     },
     {
       "id": "03_table_cunnilingus",
-      "label": "Counter Cunnilingus",
+      "label": "吧台舔阴",
       "file": "03_table_cunnilingus.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -67,7 +67,7 @@
     },
     {
       "id": "04_table_cunnilingus_fng",
-      "label": "Table Cunnilingus & Fingering",
+      "label": "桌边舔阴指交",
       "file": "04_table_cunnilingus_fng.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -88,7 +88,7 @@
     },
     {
       "id": "05_table_edge_cunnilingus",
-      "label": "Table Edge Cunnilingus",
+      "label": "桌沿舔阴",
       "file": "05_table_edge_cunnilingus.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -109,7 +109,7 @@
     },
     {
       "id": "06_table_romantic_miss",
-      "label": "Table Romantic Missionary",
+      "label": "桌面浪漫传教士",
       "file": "06_table_romantic_miss.panim",
       "loop": true,
       "default_speed": 1.0,

@@ -1,12 +1,12 @@
 {
   "id": "car_front",
-  "name": "Car Front Seat Pack (8 Seated Positions)",
+  "name": "车内前排动作包（8 种）",
   "version": 1,
   "anchor_type": "car_front",
   "stages": [
     {
       "id": "01_car_front_kneel_oral",
-      "label": "Front Seat Kneeling Oral",
+      "label": "前排跪姿口交",
       "file": "01_car_front_kneel_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -25,7 +25,7 @@
     },
     {
       "id": "02_car_front_lean_oral",
-      "label": "Front Seat Leaning Oral",
+      "label": "前排俯身口交",
       "file": "02_car_front_lean_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -44,7 +44,7 @@
     },
     {
       "id": "03_car_front_hj_lick",
-      "label": "Front Seat Handjob & Lick",
+      "label": "前排手交轻舔",
       "file": "03_car_front_hj_lick.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -63,7 +63,7 @@
     },
     {
       "id": "04_car_front_seated_sex",
-      "label": "Front Seat Seated Ride",
+      "label": "前排坐姿骑乘",
       "file": "04_car_front_seated_sex.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -82,7 +82,7 @@
     },
     {
       "id": "05_car_front_lap_ride",
-      "label": "Front Seat Lap Ride",
+      "label": "前排跨坐骑乘",
       "file": "05_car_front_lap_ride.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -101,7 +101,7 @@
     },
     {
       "id": "06_car_front_cowgirl",
-      "label": "Front Seat Cowgirl",
+      "label": "前排女上位",
       "file": "06_car_front_cowgirl.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -120,7 +120,7 @@
     },
     {
       "id": "07_car_front_lean_back",
-      "label": "Front Seat Lean Back Ride",
+      "label": "前排后仰骑乘",
       "file": "07_car_front_lean_back.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -139,7 +139,7 @@
     },
     {
       "id": "08_car_front_reverse_cg",
-      "label": "Front Seat Reverse CG",
+      "label": "前排逆女上位",
       "file": "08_car_front_reverse_cg.panim",
       "loop": true,
       "default_speed": 1.0,

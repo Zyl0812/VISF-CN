@@ -1,12 +1,12 @@
 {
   "id": "car_rear",
-  "name": "Car Backseat Pack (8 Seated Positions)",
+  "name": "车内后排动作包（8 种）",
   "version": 1,
   "anchor_type": "car_rear",
   "stages": [
     {
       "id": "01_car_rear_oral",
-      "label": "Backseat Oral",
+      "label": "后排口交",
       "file": "01_car_rear_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -25,7 +25,7 @@
     },
     {
       "id": "02_car_rear_kneel_oral",
-      "label": "Backseat Kneeling Oral",
+      "label": "后排跪姿口交",
       "file": "02_car_rear_kneel_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -44,7 +44,7 @@
     },
     {
       "id": "03_car_rear_cowgirl",
-      "label": "Backseat Cowgirl",
+      "label": "后排女上位",
       "file": "03_car_rear_cowgirl.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -63,7 +63,7 @@
     },
     {
       "id": "04_car_rear_low_ride",
-      "label": "Backseat Low Lap Ride",
+      "label": "后排低位跨坐",
       "file": "04_car_rear_low_ride.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -82,7 +82,7 @@
     },
     {
       "id": "05_car_rear_squat_lean",
-      "label": "Backseat Lean Back Ride",
+      "label": "后排后仰骑乘",
       "file": "05_car_rear_squat_lean.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -101,7 +101,7 @@
     },
     {
       "id": "06_car_rear_sit_close",
-      "label": "Backseat Sitting Close",
+      "label": "后排贴身坐姿",
       "file": "06_car_rear_sit_close.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -120,7 +120,7 @@
     },
     {
       "id": "07_car_rear_sideways",
-      "label": "Backseat Sideways",
+      "label": "后排侧卧互动",
       "file": "07_car_rear_sideways.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -139,7 +139,7 @@
     },
     {
       "id": "08_car_rear_lap_ride",
-      "label": "Backseat Bench Ride",
+      "label": "后排座椅骑乘",
       "file": "08_car_rear_lap_ride.panim",
       "loop": true,
       "default_speed": 1.0,

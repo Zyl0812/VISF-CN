@@ -1,12 +1,12 @@
 {
   "id": "crib_table",
-  "name": "Crib Table & Counter Pack (12 Positions)",
+  "name": "安全屋桌台动作包（12 种）",
   "version": 1,
   "anchor_type": "table",
   "stages": [
     {
       "id": "01_table_oral",
-      "label": "Table Edge Oral",
+      "label": "桌边口交",
       "file": "01_table_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -25,7 +25,7 @@
     },
     {
       "id": "02_table_facefuck",
-      "label": "Table Deepthroat",
+      "label": "桌边深喉",
       "file": "02_table_facefuck.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -44,7 +44,7 @@
     },
     {
       "id": "03_table_bent_over",
-      "label": "Table Bent Over",
+      "label": "伏桌弯腰后入",
       "file": "03_table_bent_over.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -63,7 +63,7 @@
     },
     {
       "id": "04_table_behind",
-      "label": "Table From Behind",
+      "label": "桌边后入",
       "file": "04_table_behind.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -82,7 +82,7 @@
     },
     {
       "id": "05_table_behind_hips",
-      "label": "Table From Behind (Fast)",
+      "label": "桌边扶胯后入（快速）",
       "file": "05_table_behind_hips.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -101,7 +101,7 @@
     },
     {
       "id": "06_table_missionary",
-      "label": "Table Missionary",
+      "label": "桌上传教士",
       "file": "06_table_missionary.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -120,7 +120,7 @@
     },
     {
       "id": "07_table_leg_up",
-      "label": "Table Leg Up",
+      "label": "桌边抬腿正入",
       "file": "07_table_leg_up.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -139,7 +139,7 @@
     },
     {
       "id": "08_table_leaning",
-      "label": "Table Leaning Back",
+      "label": "靠桌后仰",
       "file": "08_table_leaning.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -158,7 +158,7 @@
     },
     {
       "id": "09_table_wheelbarrow",
-      "label": "Table Wheelbarrow",
+      "label": "桌边老汉推车",
       "file": "09_table_wheelbarrow.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -177,7 +177,7 @@
     },
     {
       "id": "10_counter_sex_slow",
-      "label": "Counter Sex (Slow)",
+      "label": "吧台互动（慢速）",
       "file": "10_counter_sex_slow.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -196,7 +196,7 @@
     },
     {
       "id": "11_counter_leg_up",
-      "label": "Counter Leg Up",
+      "label": "吧台抬腿正入",
       "file": "11_counter_leg_up.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -215,7 +215,7 @@
     },
     {
       "id": "12_tabletop_miss",
-      "label": "Tabletop Missionary",
+      "label": "桌面传教士",
       "file": "12_tabletop_miss.panim",
       "loop": true,
       "default_speed": 1.0,

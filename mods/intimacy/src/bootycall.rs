@@ -78,12 +78,12 @@ impl CompanionSpec {
     /// Mandy's exact verified Pipework / Key Lento Bootycall profile (100% preserved).
     pub const fn mandy() -> Self {
         Self {
-            display_name: "Mandy",
+            display_name: "曼迪",
             model_key: MANDY_MODEL_KEY,
             outfit_id: Some(MANDY_PIPEWORK_OUTFIT_ID),
             prompt_name_hash: MANDY_PROMPT_NAME_HASH,
             pickup_pos: MANDY_HOUSE_PICKUP_POS,
-            pickup_area_name: "her place in Key Lento",
+            pickup_area_name: "她在伦托礁的家",
             requires_pipework: true,
             is_mandy_bootycall: true,
             rate_usd: 0,
@@ -307,8 +307,8 @@ pub fn select_spawn_mode_live(player_pos: Vec3) -> SpawnMode {
 pub fn nearest_safehouse_for_gps(player_pos: Vec3, owner: ActiveProtagonist) -> (&'static str, Vec3) {
     let mut best_dist = player_pos.dist_2d(JASON_CRIB_CENTER).min(player_pos.dist_2d(JASON_CRIB_EAST_DRIVEWAY));
     let mut best_label = match owner {
-        ActiveProtagonist::Jason => "Jason's Place",
-        ActiveProtagonist::Lucia => "Your Place",
+        ActiveProtagonist::Jason => "杰森的住处",
+        ActiveProtagonist::Lucia => "你的住处",
     };
     let mut best_pos = JASON_CRIB_DISMISS_STREET;
 
@@ -321,7 +321,7 @@ pub fn nearest_safehouse_for_gps(player_pos: Vec3, owner: ActiveProtagonist) -> 
         let d = player_pos.dist_2d(target);
         if d < best_dist {
             best_dist = d;
-            best_label = "Your Place";
+            best_label = "你的住处";
             best_pos = target;
         }
     }
@@ -1176,9 +1176,9 @@ pub fn active_companion_name() -> &'static str {
         }
     }
     if LIVE_PARTNER_PED.load(Ordering::Acquire) != 0 {
-        return if LIVE_PARTNER_IS_MALE.load(Ordering::Acquire) { "Jason" } else { "Lucia" };
+        return if LIVE_PARTNER_IS_MALE.load(Ordering::Acquire) { "杰森" } else { "卢西亚" };
     }
-    "Partner"
+    "伴侣"
 }
 
 /// Queues summoning any companion (`CompanionSpec::mandy()` or a Fappages stripper).
@@ -1256,9 +1256,9 @@ pub fn on_scene_stopped(completed_normally: bool) {
                     st.client_paid_upsell = true;
                 }
                 let title = if upsell_pending || (!mark_base && mark_upsell) {
-                    "VIP UPSELL PAYOUT"
+                    "VIP 加钟收益"
                 } else {
-                    "CLIENT PAYOUT"
+                    "客人付款"
                 };
                 let client_name = st.active_spec.display_name;
                 st.pending_client_credits.push(PendingClientCredit {
@@ -2031,12 +2031,12 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 };
                 let body = if credit.is_tip {
                     format!(
-                        "+${} tip from {}! (Cash: ${display_bal})",
-                        credit.amount_usd, credit.client_name
+                        "收到 {} 的 +${} 小费！（现金：${display_bal}）",
+                        credit.client_name, credit.amount_usd
                     )
                 } else {
                     format!(
-                        "{} paid you +${} (Cash: ${display_bal})",
+                        "{} 支付了 +${}（现金：${display_bal}）",
                         credit.client_name, credit.amount_usd
                     )
                 };
@@ -2134,13 +2134,13 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         st.recruited_history.clear();
         let count = dismissed_peds.len();
         let body = if count == 0 {
-            "No active followers found.".to_owned()
+            "当前没有随行 NPC。".to_owned()
         } else if count == 1 {
-            "Dismissed 1 follower.".to_owned()
+            "已解散 1 名随行 NPC。".to_owned()
         } else {
-            format!("Dismissed {count} followers.")
+            format!("已解散 {count} 名随行 NPC。")
         };
-        crate::undress::request_toast("FOLLOWERS", &body, 3.5);
+        crate::undress::request_toast("随行 NPC", &body, 3.5);
         tracing::info!("intimacy/bootycall: 'Dismiss All Followers' complete (dismissed={count})");
         HAS_SCRIPT_WORK.store(st.pending_cash_verify.is_some(), Ordering::Release);
         return;
@@ -2375,15 +2375,15 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 let toast_msg = if next_spec.is_paying_client {
                     let req = next_spec
                         .client_request_kind
-                        .map_or("VIP Incall", |k| k.short_label());
+                        .map_or("VIP 上门预约", |k| k.short_label());
                     format!(
-                        "Head back to your Crosstown apartment — {} will meet you there for {} (+${}).",
-                        next_spec.display_name, req, next_spec.rate_usd
+                        "返回你的跨城公寓 — {} 将在那里赴约：{req}（+${}）。",
+                        next_spec.display_name, next_spec.rate_usd
                     )
                 } else {
-                    let pron = if next_spec.is_male() { "him" } else { "her" };
+                    let pron = if next_spec.is_male() { "他" } else { "她" };
                     format!(
-                        "{} is waiting outside {} — go pick {pron} up.",
+                        "{} 正在{}外等你 — 快去接{pron}吧。",
                         next_spec.display_name, next_spec.pickup_area_name
                     )
                 };
@@ -2451,7 +2451,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         || crate::escort::has_script_work();
                     let at_safehouse = is_in_any_safehouse_live(ppos);
                     let dist = ppos.dist(mpos);
-                    let partner_name = if partner_is_male { "Jason" } else { "Lucia" };
+                    let partner_name = if partner_is_male { "杰森" } else { "卢西亚" };
                     let can_interact = !phone_open
                         && !modal_open
                         && !scene_active
@@ -2476,8 +2476,8 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                             CRIB_PROMPTS_VISIBLE.store(false, Ordering::Release);
                             DISMISS_PROMPT_VISIBLE.store(false, Ordering::Release);
                             FURNITURE_PROMPT_VISIBLE.store(true, Ordering::Release);
-                            let p_lbl = format!("Use {} with {partner_name}", prim.kind.prompt_noun());
-                            let s_lbl = sec.map(|t| format!("Use {} with {partner_name}", t.kind.prompt_noun()));
+                            let p_lbl = format!("与 {partner_name} 在{}互动", prim.kind.prompt_noun());
+                            let s_lbl = sec.map(|t| format!("与 {partner_name} 在{}互动", t.kind.prompt_noun()));
                             crate::prompt::set_furniture_prompts(
                                 Some(&p_lbl),
                                 s_lbl.as_deref(),
@@ -2495,7 +2495,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                             } else {
                                 kb.get_pad(crate::keybinds::PadAction::SpendTime)
                             };
-                            let p_lbl = format!("Spend Time With {partner_name}");
+                            let p_lbl = format!("与 {partner_name} 共度时光");
                             crate::prompt::set_prompts_with_binds(
                                 Some(&p_lbl),
                                 primary_bind,
@@ -2744,7 +2744,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 tracing::warn!("intimacy/bootycall: '{}' streaming timed out after 15s", spec.display_name);
                 crate::undress::request_toast(
                     &spec.display_name.to_uppercase(),
-                    &format!("{} couldn't make it right now — try again.", spec.display_name),
+                    &format!("{} 现在暂时赶不过来 — 请稍后再试。", spec.display_name),
                     4.5,
                 );
                 unsafe { cleanup_all_locked(&mut st, false, "model stream timeout") };
@@ -2793,7 +2793,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     );
                     crate::undress::request_toast(
                         &spec.display_name.to_uppercase(),
-                        &format!("{} couldn't make it right now — try another listing.", spec.display_name),
+                        &format!("{} 现在暂时赶不过来 — 请尝试其他联系人。", spec.display_name),
                         4.5,
                     );
                     unsafe { cleanup_all_locked(&mut st, false, "no valid look descriptor") };
@@ -2891,11 +2891,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             match mode {
                 SpawnMode::PickupAtMandyHouse => {
                     if existing_blip_id == 0 {
-                        let obj_pron = if spec.is_male() { "him" } else { "her" };
+                        let obj_pron = if spec.is_male() { "他" } else { "她" };
                         crate::undress::request_toast(
                             &spec.display_name.to_uppercase(),
                             &format!(
-                                "{} is waiting outside {} — go pick {obj_pron} up.",
+                                "{} 正在{}外等你 — 快去接{obj_pron}吧。",
                                 spec.display_name, spec.pickup_area_name
                             ),
                             5.0,
@@ -2925,19 +2925,19 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         ppos.z,
                         ppos.dist(spawn_pos),
                     );
-                    let subj_pron = if spec.is_male() { "he's" } else { "she's" };
+                    let subj_pron = if spec.is_male() { "他" } else { "她" };
                     let arrival_msg = if spec.is_paying_client {
                         let req = spec
                             .client_request_kind
-                            .map_or("VIP Incall", |k| k.short_label());
+                            .map_or("VIP 上门预约", |k| k.short_label());
                         format!(
-                            "{} just got to your place for {} (+${})!",
-                            spec.display_name, req, spec.rate_usd
+                            "{} 刚到你家赴约：{req}（+${}）！",
+                            spec.display_name, spec.rate_usd
                         )
                     } else if st.apt_exit_door.is_some() {
-                        format!("{} just got to your place — {subj_pron} heading in.", spec.display_name)
+                        format!("{} 刚到你家门口 — {subj_pron}正走进来。", spec.display_name)
                     } else {
-                        format!("{} just pulled up outside your place — {subj_pron} heading over.", spec.display_name)
+                        format!("{} 刚到你家门外 — {subj_pron}正朝你走来。", spec.display_name)
                     };
                     crate::undress::request_toast(&spec.display_name.to_uppercase(), &arrival_msg, 5.0);
                     st.phase = Phase::Following {
@@ -2998,21 +2998,21 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 let arrive_msg = if spec.is_paying_client {
                     let req = spec
                         .client_request_kind
-                        .map_or("VIP Incall", |k| k.short_label());
+                        .map_or("VIP 上门预约", |k| k.short_label());
                     if at_safe_now {
                         format!(
-                            "{} is here at your place for {} (+${})!",
-                            spec.display_name, req, spec.rate_usd
+                            "{} 已到你家赴约：{req}（+${}）！",
+                            spec.display_name, spec.rate_usd
                         )
                     } else {
                         format!(
-                            "{} met you outside — bring him inside your apartment for {} (+${})!",
-                            spec.display_name, req, spec.rate_usd
+                            "{} 在门外与你汇合 — 带他进公寓赴约：{req}（+${}）！",
+                            spec.display_name, spec.rate_usd
                         )
                     }
                 } else {
-                    let obj_pron = if spec.is_male() { "him" } else { "her" };
-                    format!("{} is coming with you — take {obj_pron} back to your place.", spec.display_name)
+                    let obj_pron = if spec.is_male() { "他" } else { "她" };
+                    format!("{} 正在跟着你 — 带{obj_pron}回你住处吧。", spec.display_name)
                 };
                 crate::undress::request_toast(&spec.display_name.to_uppercase(), &arrive_msg, 5.0);
                 tracing::info!("intimacy/bootycall: Jason arrived for '{}' pickup (dist={dist:.1}m) -> Following", spec.display_name);
@@ -3052,7 +3052,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             if dist > ABANDON_FOLLOW_DIST_M {
                 crate::undress::request_toast(
                     &spec.display_name.to_uppercase(),
-                    &format!("You left {} behind.", spec.display_name),
+                    &format!("你把 {} 丢在身后了。", spec.display_name),
                     4.0,
                 );
                 unsafe { cleanup_all_locked(&mut st, true, "left companion > 450m behind") };
@@ -3303,7 +3303,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         kb.get_pad(crate::keybinds::PadAction::SendHome),
                     )
                 };
-                let s_dismiss_lbl = format!("Send {} Home", spec.display_name);
+                let s_dismiss_lbl = format!("送 {} 回家", spec.display_name);
                 let on_foot_near = jason_veh.is_none() && mandy_veh.is_none() && dist <= CRIB_PROMPT_DIST_M;
                 let player_yaw = crate::rva::entity_yaw(player);
                 let target = if actions_allowed {
@@ -3329,8 +3329,8 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     CRIB_PROMPTS_VISIBLE.store(false, Ordering::Release);
                     DISMISS_PROMPT_VISIBLE.store(show_dismiss, Ordering::Release);
                     FURNITURE_PROMPT_VISIBLE.store(true, Ordering::Release);
-                    let p_lbl = format!("Use {} with {}", prim.kind.prompt_noun(), spec.display_name);
-                    let s_lbl = sec.map(|t| format!("Use {} with {}", t.kind.prompt_noun(), spec.display_name));
+                    let p_lbl = format!("与 {} 在{}互动", spec.display_name, prim.kind.prompt_noun());
+                    let s_lbl = sec.map(|t| format!("与 {} 在{}互动", spec.display_name, t.kind.prompt_noun()));
                     let dismiss_arg = show_dismiss.then_some((s_dismiss_lbl.as_str(), secondary_bind));
                     crate::prompt::set_furniture_prompts(Some(&p_lbl), s_lbl.as_deref(), prim.kind.is_car(), dismiss_arg);
                 } else if show_base_crib_prompts {
@@ -3338,9 +3338,9 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     CRIB_PROMPTS_VISIBLE.store(true, Ordering::Release);
                     DISMISS_PROMPT_VISIBLE.store(true, Ordering::Release);
                     let p_lbl = if spec.is_paying_client {
-                        format!("Entertain {} (Dance / VIP)", spec.display_name)
+                        format!("招待 {}（热舞 / VIP）", spec.display_name)
                     } else {
-                        format!("Spend Time With {}", spec.display_name)
+                        format!("与 {} 共度时光", spec.display_name)
                     };
                     crate::prompt::set_prompts_with_binds(
                         Some(&p_lbl),
@@ -3602,27 +3602,27 @@ fn start_dismissal_locked(
         }
     }
 
-    let subj_pron = if spec.is_male() { "he's" } else { "she's" };
-    let obj_pron = if spec.is_male() { "him" } else { "her" };
+    let subj_pron = if spec.is_male() { "他" } else { "她" };
+    let obj_pron = if spec.is_male() { "他" } else { "她" };
     let toast_body = if spec.is_paying_client {
         if st.client_paid_base {
             format!(
-                "{} headed out happy — open Fappages anytime to take another client.",
+                "{} 满意地离开了 — 随时打开 Fappages 接下一单。",
                 spec.display_name
             )
         } else {
             format!(
-                "{} headed home. Open Fappages anytime to take another client.",
+                "{} 已离开回家。随时打开 Fappages 接下一单。",
                 spec.display_name
             )
         }
     } else if paid_usd > 0 {
         format!(
-            "Paid {} ${} — {subj_pron} heading home. Hit {obj_pron} up again anytime.",
+            "已支付 {} ${} — {subj_pron}正准备回家，随时可以再约{obj_pron}。",
             spec.display_name, paid_usd
         )
     } else {
-        format!("{} is heading home. Hit {obj_pron} up again anytime.", spec.display_name)
+        format!("{} 正准备回家，随时可以再约{obj_pron}。", spec.display_name)
     };
     crate::undress::request_toast(&spec.display_name.to_uppercase(), &toast_body, 4.0);
     st.phase = Phase::Dismissing {
@@ -3712,17 +3712,17 @@ mod tests {
     #[test]
     fn nearest_safehouse_gps_and_arch_keys_cover_all_cribs() {
         let (lbl_j, pos_j) = nearest_safehouse_for_gps(MANDY_HOUSE_PICKUP_POS, ActiveProtagonist::Jason);
-        assert_eq!(lbl_j, "Jason's Place");
+        assert_eq!(lbl_j, "杰森的住处");
         assert_eq!(pos_j, JASON_CRIB_DISMISS_STREET);
 
         let (lbl_l, pos_l) = nearest_safehouse_for_gps(MANDY_HOUSE_PICKUP_POS, ActiveProtagonist::Lucia);
-        assert_eq!(lbl_l, "Your Place");
+        assert_eq!(lbl_l, "你的住处");
         assert_eq!(pos_l, JASON_CRIB_DISMISS_STREET);
 
         // Near Jack of Hearts -> routes to Crosstown Story Apartment (nm16) ~201 m away.
         let (lbl_nm16, pos_nm16) =
             nearest_safehouse_for_gps(Vec3::new(-676.60, 1231.90, 2.80), ActiveProtagonist::Lucia);
-        assert_eq!(lbl_nm16, "Your Place");
+        assert_eq!(lbl_nm16, "你的住处");
         assert!(pos_nm16.dist_2d(Vec3::new(-475.00, 1232.06, 11.10)) < 1.0);
 
         // Near Y Hotel -> routes to street-level Lobby (Z=3.60), never the 2F Suite (Z=72.03).

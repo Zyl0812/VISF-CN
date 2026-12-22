@@ -100,37 +100,37 @@ struct StreetClientArchetype {
 
 const STREET_CLIENT_ROSTER: &[StreetClientArchetype] = &[
     StreetClientArchetype {
-        name: "Mateo",
+        name: "马特奥",
         model_key: 0x7138_15A9_15DB_4A0A,
         outfit_id: 0x78E3_6BA3,
         nude_profile: MaleNudeProfile::tan_latino(),
     },
     StreetClientArchetype {
-        name: "Devon",
+        name: "德文",
         model_key: 0x4554_DD75_44D4_916D,
         outfit_id: 0x1F9D_7095,
         nude_profile: MaleNudeProfile::deep_brown(),
     },
     StreetClientArchetype {
-        name: "Luke",
+        name: "卢克",
         model_key: 0x6711_F5AB_D530_E273,
         outfit_id: 0xF5A1_57D8,
         nude_profile: MaleNudeProfile::caucasian(),
     },
     StreetClientArchetype {
-        name: "Rafa",
+        name: "拉法",
         model_key: 0x4554_DD75_44D4_916D,
         outfit_id: 0xA2A7_F6AC,
         nude_profile: MaleNudeProfile::tan_latino(),
     },
     StreetClientArchetype {
-        name: "Nico",
+        name: "尼科",
         model_key: 0x91D8_F38C_8213_4E06,
         outfit_id: 0xA3C1_5B42,
         nude_profile: MaleNudeProfile::caucasian(),
     },
     StreetClientArchetype {
-        name: "Tariq",
+        name: "塔里克",
         model_key: 0x4554_DD75_44D4_916D,
         outfit_id: 0x7C45_A9E8,
         nude_profile: MaleNudeProfile::tan_latino(),
@@ -202,7 +202,7 @@ impl NativeDanceMove {
 /// Non-looping spin clips automatically advance to the next looping pose on completion.
 const POLE_MOVES: &[NativeDanceMove] = &[
     NativeDanceMove {
-        label: "Pole Pose B (High)",
+        label: "钢管舞姿势 B（高位）",
         dict: "scripted@businesses@strip_club@joh@pole_dancer@pose_a_and_b",
         dict_hash_override: 0,
         clip: "b_high_base_ped_00",
@@ -213,7 +213,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Lucia Pole Practice",
+        label: "卢西亚钢管舞练习",
         dict: "scripted@safehouse@vig@ch3@ig1_stripper_pole_interaction",
         dict_hash_override: 0,
         clip: "pole_dance_practice_lucia",
@@ -226,7 +226,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Spin CW (Low)",
+        label: "钢管顺时针旋转（低位）",
         dict: "scripted@businesses@strip_club@joh@club_joh_vip_pole_dancer@low_a",
         dict_hash_override: 0,
         clip: "low_a_pole_main_trans_low_b_pole_cw_ped_00",
@@ -237,7 +237,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Pose B (Low)",
+        label: "钢管舞姿势 B（低位）",
         dict: "scripted@businesses@strip_club@joh@pole_dancer@pose_a_and_b",
         dict_hash_override: 0,
         clip: "b_low_base_ped_00",
@@ -248,7 +248,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Spin CCW (Low)",
+        label: "钢管逆时针旋转（低位）",
         dict: "scripted@businesses@strip_club@joh@club_joh_vip_pole_dancer@low_b",
         dict_hash_override: 0,
         clip: "low_b_pole_main_trans_low_d_pole_ccw_ped_00",
@@ -259,7 +259,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Pose A (Low)",
+        label: "钢管舞姿势 A（低位）",
         dict: "scripted@businesses@strip_club@joh@pole_dancer@pose_a_and_b",
         dict_hash_override: 0,
         clip: "a_low_base_ped_00",
@@ -270,7 +270,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Spin 180 (Low)",
+        label: "钢管 180° 旋转（低位）",
         dict: "scripted@businesses@strip_club@joh@club_joh_vip_pole_dancer@low_a",
         dict_hash_override: 0,
         clip: "low_a_pole_main_trans_low_b_pole_180_long_ped_00",
@@ -281,7 +281,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Delights Pole Spin",
+        label: "魅惑钢管旋转",
         dict: "scripted@non_interactive_events@club@delights@pole_dancer@counterclockwise",
         dict_hash_override: 0,
         clip: "cc_idle_00_ped_00",
@@ -292,7 +292,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Spin CW (High)",
+        label: "钢管顺时针旋转（高位）",
         dict: "scripted@businesses@strip_club@joh@club_joh_vip_pole_dancer@high_c",
         dict_hash_override: 0,
         clip: "high_c_pole_main_trans_high_b_pole_cw_ped_00",
@@ -303,7 +303,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Pose C (Low)",
+        label: "钢管舞姿势 C（低位）",
         dict: "scripted@businesses@strip_club@joh@pole_dancer@pose_c_and_d",
         dict_hash_override: 0,
         clip: "c_low_base_ped_00",
@@ -314,7 +314,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Spin CW (Low D)",
+        label: "钢管顺时针旋转（低位 D）",
         dict: "scripted@businesses@strip_club@joh@club_joh_vip_pole_dancer@low_d",
         dict_hash_override: 0,
         clip: "low_d_pole_main_trans_low_a_pole_cw_ped_00",
@@ -325,7 +325,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Twerk (Front)",
+        label: "钢管电臀舞（正面）",
         dict: "ambient@scenarios@prop@stripperpole@front@dance@twerk@dancer@female_a@average@base",
         dict_hash_override: 0,
         clip: "base",
@@ -336,7 +336,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Pole Pose A (High)",
+        label: "钢管舞姿势 A（高位）",
         dict: "scripted@businesses@strip_club@joh@pole_dancer@pose_a_and_b",
         dict_hash_override: 0,
         clip: "a_high_base_ped_00",
@@ -351,7 +351,7 @@ const POLE_MOVES: &[NativeDanceMove] = &[
 /// Real native street / free-roam standing & floor twerk moves verified in `anim.rpf`.
 const TWERK_MOVES: &[NativeDanceMove] = &[
     NativeDanceMove {
-        label: "Standing Twerk",
+        label: "站立电臀舞",
         dict: "scripted@non_interactive_events@ped_twerk@showoff_twerk",
         dict_hash_override: 0,
         clip: "1f_standing_loop_ped_00",
@@ -362,7 +362,7 @@ const TWERK_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Hands-on-Ground Twerk",
+        label: "撑地电臀舞",
         dict: "scripted@non_interactive_events@ped_twerk@showoff_twerk",
         dict_hash_override: 0,
         clip: "1f_hands_on_ground_loop_ped_00",
@@ -373,7 +373,7 @@ const TWERK_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Street Twerk (Style A)",
+        label: "街头电臀舞（风格 A）",
         dict: "ambient@scenarios@stand@dance@twerk@female_a@average@base",
         dict_hash_override: 0,
         clip: "base",
@@ -384,7 +384,7 @@ const TWERK_MOVES: &[NativeDanceMove] = &[
         base_z_offset: 0.0,
     },
     NativeDanceMove {
-        label: "Street Twerk (Style B)",
+        label: "街头电臀舞（风格 B）",
         dict: "ambient@scenarios@stand@dance@twerk@female_b@average@base",
         dict_hash_override: 0,
         clip: "base",
@@ -400,16 +400,16 @@ const TWERK_MOVES: &[NativeDanceMove] = &[
 /// when within `100m..650m` of pickup (and clear of dense/hostile NPC clusters); falls back to a
 /// `WorldProbe`-validated, low-NPC-density off-axis quiet spot `~220m` away if outside range.
 const SECLUDED_SPOTS: &[(&str, [f32; 3])] = &[
-    ("Vice Beach Quiet Pull-Off", [1855.0, 1410.0, 3.2]),
-    ("Ocean View Back Lot", [1760.0, 980.0, 3.5]),
-    ("Key Lento Cove Pull-Off", [-2260.0, -5450.0, 4.2]),
-    ("Keys Causeway Overlook", [-1940.0, -5210.0, 4.0]),
-    ("Port Gellhorn Motel Back Lot", [-2815.0, 560.0, 4.0]),
-    ("Port Gellhorn Dock Yard", [-3050.0, 420.0, 3.6]),
-    ("Bayside Marina Lot", [420.0, 1180.0, 2.8]),
-    ("South Beach Alley", [1620.0, 240.0, 3.4]),
-    ("Starlet Motel Parking", [-5280.0, 3390.0, 65.0]),
-    ("Ambrosia Industrial Lot", [-3140.0, -6480.0, 3.5]),
+    ("罪恶海滩僻静停靠点", [1855.0, 1410.0, 3.2]),
+    ("海景后院空地", [1760.0, 980.0, 3.5]),
+    ("伦托礁湾僻静停靠点", [-2260.0, -5450.0, 4.2]),
+    ("群岛堤道观景台", [-1940.0, -5210.0, 4.0]),
+    ("盖尔霍恩港汽车旅馆后院", [-2815.0, 560.0, 4.0]),
+    ("盖尔霍恩港码头货场", [-3050.0, 420.0, 3.6]),
+    ("湾畔游艇码头停车场", [420.0, 1180.0, 2.8]),
+    ("南海滩小巷", [1620.0, 240.0, 3.4]),
+    ("星光汽车旅馆停车场", [-5280.0, 3390.0, 65.0]),
+    ("安布罗西亚工业区空地", [-3140.0, -6480.0, 3.5]),
 ];
 
 // ============================================================================
@@ -1287,11 +1287,11 @@ fn pick_secluded_spot(origin: Vec3, veh_fwd: Vec3) -> (&'static str, Vec3) {
         }
     }
     if let Some((hit, _)) = best_dyn {
-        return ("Quiet Side Street", hit);
+        return ("僻静小街", hit);
     }
     // Last-resort valid coordinate ~210m ahead along road direction at current elevation.
     (
-        "Quiet Spot",
+        "僻静地点",
         Vec3::new(
             origin.x - base_yaw.sin() * 210.0,
             origin.y + base_yaw.cos() * 210.0,
@@ -2126,8 +2126,8 @@ pub fn request_start_client_floor_dance() -> bool {
     sync_tid0_work_atomic(&st);
     HAS_SCRIPT_WORK.store(true, Ordering::Release);
     undress::request_toast(
-        "PRIVATE DANCE SHOW",
-        "Dancing for your client! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Collect Cash",
+        "私人热舞表演",
+        "正在为客人热舞！[Y/E] 切换舞姿，[X/G] 脱衣，[B] 结束并收款",
         4.0,
     );
     tracing::info!("intimacy[dance]: started Private Floor/Twerk Show for paying incall client");
@@ -2238,8 +2238,8 @@ pub fn request_start_nearby_pole_dance() -> bool {
     sync_tid0_work_atomic(&st);
     HAS_SCRIPT_WORK.store(true, Ordering::Release);
     undress::request_toast(
-        "STRIPPER POLE",
-        "Dancing on the pole! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move",
+        "钢管舞",
+        "正在跳钢管舞！[Y/E] 切换动作，[X/G] 脱衣，[B] 停止 | RB+摇杆：微调位置",
         3.5,
     );
     tracing::info!(
@@ -2386,13 +2386,13 @@ pub fn tick_frame(
                         st.pending_player_board_car = false;
                         set_desired_objective(
                             &mut st,
-                            Some("Follow the ~COLOR_MISSION_SIDE~client~s~ back to his car and press [Y/E] to get in."),
+                            Some("跟随~COLOR_MISSION_SIDE~客人~s~回到他的车旁，按 [Y/E] 上车。"),
                         );
                         undress::request_toast(
-                            "STREET CLIENT",
+                            "街头客人",
                             &format!(
-                                "Deal agreed (${rate}, {}). Follow him back to his car!",
-                                if naked { "Naked" } else { "Keep Outfit" }
+                                "已谈妥价格（${rate}，{}）。跟他回到车上吧！",
+                                if naked { "全裸" } else { "保留服装" }
                             ),
                             4.0,
                         );
@@ -2410,7 +2410,7 @@ pub fn tick_frame(
                             st.solicit = SolicitPhase::Soliciting;
                             set_desired_objective(
                                 &mut st,
-                                Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                                Some("在街边跳电臀舞吸引~COLOR_MISSION_SIDE~客人~s~。"),
                             );
                         } else {
                             st.solicit = SolicitPhase::Idle;
@@ -2518,8 +2518,8 @@ pub fn tick_frame(
                 queue_move_anim(&mut st, now);
                 if paying_client_active {
                     undress::request_toast(
-                        "PRIVATE DANCE SHOW",
-                        "Dancing for your client! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Collect Cash",
+                        "私人热舞表演",
+                        "正在为客人热舞！[Y/E] 切换舞姿，[X/G] 脱衣，[B] 结束并收款",
                         4.0,
                     );
                     tracing::info!("intimacy[dance]: started Private Floor/Twerk Show for paying client via toggle");
@@ -2531,15 +2531,15 @@ pub fn tick_frame(
                         st.last_traffic_scan_ms = 0;
                         set_desired_objective(
                             &mut st,
-                            Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                            Some("在街边跳电臀舞吸引~COLOR_MISSION_SIDE~客人~s~。"),
                         );
                         undress::request_toast(
-                            "STREET SOLICITING",
-                            "Twerking on the street! Wait for a guy to pull up.",
+                            "街头揽客",
+                            "正在街头跳电臀舞！等路过的男人靠边停车。",
                             3.5,
                         );
                     } else {
-                        undress::request_toast("TWERK", "Twerking! [Y/E] Next Style, [B] Stop", 3.0);
+                        undress::request_toast("电臀舞", "正在跳电臀舞！[Y/E] 切换风格，[B] 停止", 3.0);
                     }
                     tracing::info!(
                         "intimacy[dance]: started Street Twerk (indoors={indoors}, solicit={:?})",
@@ -2593,8 +2593,8 @@ pub fn tick_frame(
                 queue_move_anim(&mut st, now);
                 just_started_pole = true;
                 undress::request_toast(
-                    "STRIPPER POLE",
-                    "Dancing on the pole! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move",
+                    "钢管舞",
+                    "正在跳钢管舞！[Y/E] 切换动作，[X/G] 脱衣，[B] 停止 | RB+摇杆：微调位置",
                     3.5,
                 );
                 tracing::info!(
@@ -2728,19 +2728,19 @@ pub fn tick_frame(
                         SoloOutfitStage::Clothed => {
                             if crate::strip_club::is_on_shift() {
                                 crate::strip_club::reapply_shift_outfit(player);
-                                undress::request_toast("OUTFIT", "Stage outfit restored", 2.0);
+                                undress::request_toast("服装", "已恢复舞台服装", 2.0);
                             } else {
                                 undress::request_restore_all();
-                                undress::request_toast("OUTFIT", "Outfit restored", 2.0);
+                                undress::request_toast("服装", "已恢复服装", 2.0);
                             }
                         }
                         SoloOutfitStage::TopOff => {
                             undress::request_strip(player, StripLevel::Top, true);
-                            undress::request_toast("OUTFIT", "Top removed", 2.0);
+                            undress::request_toast("服装", "已脱去上衣", 2.0);
                         }
                         SoloOutfitStage::FullNude => {
                             undress::request_strip(player, StripLevel::Full, true);
-                            undress::request_toast("OUTFIT", "Full nude", 2.0);
+                            undress::request_toast("服装", "已切换为全裸", 2.0);
                         }
                     }
                 } else if p_cancel {
@@ -2790,14 +2790,14 @@ pub fn tick_frame(
                     // Register default male nude profile & preload genitals so car sex has full anatomy!
                     undress::register_ped_male_nude_profile(driver, MaleNudeProfile::tan_latino());
                     undress::request_preload_male_files(driver);
-                    st.desired_blip_pos = Some((vpos, "Client", false));
+                    st.desired_blip_pos = Some((vpos, "客人", false));
                     set_desired_objective(
                         &mut st,
-                        Some("A ~COLOR_MISSION_SIDE~client~s~ noticed you. Wait for him to pull over."),
+                        Some("一名~COLOR_MISSION_SIDE~客人~s~注意到了你，等他靠边停车。"),
                     );
                     undress::request_toast(
-                        "CLIENT APPROACHING",
-                        "A guy spotted you and is pulling over!",
+                        "客人靠近",
+                        "有个男人注意到了你，正在靠边停车！",
                         3.5,
                     );
                     tracing::info!(
@@ -2909,13 +2909,13 @@ pub fn tick_frame(
                 } else {
                     set_desired_objective(
                         &mut st,
-                        Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                        Some("在街边跳电臀舞吸引~COLOR_MISSION_SIDE~客人~s~。"),
                     );
                 }
             } else if let Some(vpos) = entity_world_pos(st.client_veh) {
                 let d2 = ppos.dist_2d(vpos);
                 let elapsed = now.saturating_sub(st.client_entered_phase_ms);
-                st.desired_blip_pos = Some((vpos, "Client", false));
+                st.desired_blip_pos = Some((vpos, "客人", false));
 
                 // Track car speed so if he is already parked/stopped near Lucia, he steps right out!
                 if now.saturating_sub(st.last_car_check_ms) >= 300 {
@@ -2956,11 +2956,11 @@ pub fn tick_frame(
                     st.car_still_since_ms = 0;
                     set_desired_objective(
                         &mut st,
-                        Some("A ~COLOR_MISSION_SIDE~client~s~ pulled over and is walking over to you."),
+                        Some("一名~COLOR_MISSION_SIDE~客人~s~已经靠边停车，正朝你走来。"),
                     );
                     undress::request_toast(
-                        "CLIENT PULLED OVER",
-                        "A guy stopped his car and is walking over to talk to you!",
+                        "客人已停车",
+                        "有个男人停下车，正朝你走来搭话！",
                         4.0,
                     );
                     tracing::info!(
@@ -2998,7 +2998,7 @@ pub fn tick_frame(
                     st.client_entered_phase_ms = now;
                     set_desired_objective(
                         &mut st,
-                        Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                        Some("在街边跳电臀舞吸引~COLOR_MISSION_SIDE~客人~s~。"),
                     );
                 } else {
                     st.solicit = SolicitPhase::Idle;
@@ -3010,7 +3010,7 @@ pub fn tick_frame(
                 let d_ped = ppos.dist_2d(cpos);
                 let d_veh = ppos.dist_2d(vpos);
                 let elapsed = now.saturating_sub(st.client_entered_phase_ms);
-                st.desired_blip_pos = Some((cpos, "Client", false));
+                st.desired_blip_pos = Some((cpos, "客人", false));
 
                 // Track car deceleration so TASK_LEAVE_VEHICLE fires cleanly once stopped.
                 if ped_current_vehicle(st.client_ped) == Some(st.client_veh) {
@@ -3041,11 +3041,11 @@ pub fn tick_frame(
                     st.last_drive_cmd_ms = 0;
                     set_desired_objective(
                         &mut st,
-                        Some("Talk to the ~COLOR_MISSION_SIDE~client~s~ to negotiate."),
+                        Some("与~COLOR_MISSION_SIDE~客人~s~交谈并谈价。"),
                     );
                     undress::request_toast(
-                        "CLIENT READY",
-                        "Press [Y/E] to negotiate, or [X/G] to wave him off.",
+                        "客人已就位",
+                        "按 [Y/E] 谈价，或按 [X/G] 挥手打发他走。",
                         4.0,
                     );
                     tracing::info!(
@@ -3085,7 +3085,7 @@ pub fn tick_frame(
                 let d_ped = ppos.dist_2d(cpos);
                 let d_veh = ppos.dist_2d(vpos);
                 let d_near = d_ped.min(d_veh);
-                st.desired_blip_pos = Some((cpos, "Client", false));
+                st.desired_blip_pos = Some((cpos, "客人", false));
                 if d_near > 50.0 || now.saturating_sub(st.client_entered_phase_ms) >= 90_000 {
                     tracing::info!("intimacy[escort]: waiting client left/timed out (dist={d_near:.1}m)");
                     release_client_inner(&mut st, false, now);
@@ -3105,7 +3105,7 @@ pub fn tick_frame(
                         st.solicit = SolicitPhase::Soliciting;
                         set_desired_objective(
                             &mut st,
-                            Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                            Some("在街边跳电臀舞吸引~COLOR_MISSION_SIDE~客人~s~。"),
                         );
                     } else {
                         st.solicit = SolicitPhase::Idle;
@@ -3134,7 +3134,7 @@ pub fn tick_frame(
                 let client_in_car = ped_current_vehicle(st.client_ped) == Some(st.client_veh);
                 let player_in_car = in_veh == Some(st.client_veh);
                 let blip_pt = if client_in_car { vpos } else { cpos };
-                st.desired_blip_pos = Some((blip_pt, "Client", false));
+                st.desired_blip_pos = Some((blip_pt, "客人", false));
 
                 // Native primary prompt `[Y / E] Get In Passenger Seat`. With the game's Taxi/RydeMe
                 // flags (`veh lock flag 44` + `SET_VEHICLE_EXCLUSIVE_DRIVER` + driver door locked once
@@ -3191,12 +3191,12 @@ pub fn tick_frame(
                     if driver_opt == Some(player) {
                         set_desired_objective(
                             &mut st,
-                            Some("Drive to a ~COLOR_MISSION_SIDE~secluded spot~s~ and park."),
+                            Some("驾车前往~COLOR_MISSION_SIDE~僻静地点~s~并停车。"),
                         );
                     } else {
                         set_desired_objective(
                             &mut st,
-                            Some("Ride with the ~COLOR_MISSION_SIDE~client~s~ to a secluded spot."),
+                            Some("随~COLOR_MISSION_SIDE~客人~s~乘车前往僻静地点。"),
                         );
                     }
                     tracing::info!(
@@ -3283,7 +3283,7 @@ pub fn tick_frame(
                     st.client_entered_phase_ms = now;
                     st.last_drive_cmd_ms = 0;
                     st.car_still_since_ms = 0;
-                    set_desired_objective(&mut st, Some("Parking for your session..."));
+                    set_desired_objective(&mut st, Some("正在停车准备开始……"));
                     tracing::info!(
                         "intimacy[escort]: transitioning to Parking (arrived={arrived_at_spot}, early={}, player_parked={player_parked}, d={d_spot:.1}m)",
                         st.park_early_requested
@@ -3349,11 +3349,11 @@ pub fn tick_frame(
                     }
                     set_desired_objective(
                         &mut st,
-                        Some("Start inside the car, or step out and lead the ~COLOR_MISSION_SIDE~client~s~ to a spot (hood, wall, or street)."),
+                        Some("可在车内直接开始，或下车带领~COLOR_MISSION_SIDE~客人~s~前往合适位置（引擎盖、墙边或街头）。"),
                     );
                     undress::request_toast(
-                        "SECLUDED SPOT",
-                        "Start in the car, or step out so he follows you to the hood, a wall, or the street!",
+                        "僻静地点",
+                        "可以直接在车内开始，或下车带他去引擎盖、墙边或街头！",
                         4.5,
                     );
                     tracing::info!(
@@ -3422,7 +3422,7 @@ pub fn tick_frame(
                         st.last_spot_group_check_ms = 0;
                         set_desired_objective(
                             &mut st,
-                            Some("Lead the ~COLOR_MISSION_SIDE~client~s~ to the car hood, a wall, or any street spot and press [Y/E]."),
+                            Some("带领~COLOR_MISSION_SIDE~客人~s~前往车头引擎盖、墙边或任意街头位置，然后按 [Y/E]。"),
                         );
                         tracing::info!(
                             "intimacy[escort]: Lucia stepped out at secluded spot -> client exiting & following on foot"
@@ -3430,7 +3430,7 @@ pub fn tick_frame(
                         HAS_SCRIPT_WORK.store(true, Ordering::Release);
                     }
                     // Keep client blip visible while walking around on foot so she never loses him.
-                    st.desired_blip_pos = Some((cpos, "Client", false));
+                    st.desired_blip_pos = Some((cpos, "客人", false));
 
                     // Once client is on foot, scan real VISF context targets (Car Hood/Trunk/Truck Bed/Side, Wall, or indoor furniture).
                     if client_veh_now.is_none() {
@@ -3458,8 +3458,8 @@ pub fn tick_frame(
                             st.solicit = SolicitPhase::Idle;
                             set_desired_objective(&mut st, None);
                             undress::request_toast(
-                                "STREET CLIENT",
-                                "You called it off. Client is heading back to his car.",
+                                "街头客人",
+                                "你取消了交易，客人正走回他的车。",
                                 3.0,
                             );
                         }
@@ -3533,25 +3533,25 @@ fn compute_desired_prompts(
         }
         return match st.dance_mode {
             DanceMode::Pole { .. } => (
-                Some("Next Pole Move"),
+                Some("下一个钢管舞动作"),
                 Some(match st.solo_outfit {
-                    SoloOutfitStage::Clothed => "Strip Top",
-                    SoloOutfitStage::TopOff => "Strip Naked",
-                    SoloOutfitStage::FullNude => "Put Outfit Back On",
+                    SoloOutfitStage::Clothed => "脱去上衣",
+                    SoloOutfitStage::TopOff => "全部脱光",
+                    SoloOutfitStage::FullNude => "穿回服装",
                 }),
-                Some("Stop Dancing"),
+                Some("停止跳舞"),
             ),
             DanceMode::StreetTwerk => (
-                Some("Next Dance Style"),
+                Some("下一种舞姿"),
                 Some(match st.solo_outfit {
-                    SoloOutfitStage::Clothed => "Strip Top",
-                    SoloOutfitStage::TopOff => "Strip Naked",
-                    SoloOutfitStage::FullNude => "Put Outfit Back On",
+                    SoloOutfitStage::Clothed => "脱去上衣",
+                    SoloOutfitStage::TopOff => "全部脱光",
+                    SoloOutfitStage::FullNude => "穿回服装",
                 }),
-                Some("Finish Show"),
+                Some("结束表演"),
             ),
             DanceMode::None if in_veh.is_none() && st.nearby_pole.is_some() => {
-                (Some("Dance on Pole for Client"), None, None)
+                (Some("为客人跳钢管舞"), None, None)
             }
             _ => (None, None, None),
         };
@@ -3563,7 +3563,7 @@ fn compute_desired_prompts(
                 || (st.client_veh != 0
                     && entity_world_pos(st.client_veh).is_some_and(|vp| ppos.dist_2d(vp) <= 4.8));
             if in_veh.is_none() && near_client {
-                return (Some("Negotiate with Client"), Some("Wave Client Off"), None);
+                return (Some("与客人谈价"), Some("挥手打发客人"), None);
             }
         }
         SolicitPhase::FollowToCar => {
@@ -3571,13 +3571,13 @@ fn compute_desired_prompts(
                 && st.client_veh != 0
                 && entity_world_pos(st.client_veh).is_some_and(|vp| ppos.dist_2d(vp) <= 5.5)
             {
-                return (Some("Get In Passenger Seat"), None, None);
+                return (Some("坐进副驾驶座"), None, None);
             }
             return (None, None, None);
         }
         SolicitPhase::DrivingToSpot => {
             if in_veh == Some(st.client_veh) && !st.park_early_requested {
-                return (None, Some("Tell Client to Park Here"), None);
+                return (None, Some("让客人停在这里"), None);
             }
             return (None, None, None);
         }
@@ -3588,11 +3588,11 @@ fn compute_desired_prompts(
             {
                 // Inside parked car: keep `[Y / F]` completely free so Lucia can step out normally!
                 let sec_label = match st.spot_secondary_target.map(|t| t.kind) {
-                    Some(FurnitureKind::TruckBed) => Some("Truck Bed with Client"),
-                    Some(FurnitureKind::CarRear) => Some("Backseat with Client"),
+                    Some(FurnitureKind::TruckBed) => Some("与客人在货箱互动"),
+                    Some(FurnitureKind::CarRear) => Some("与客人在后座互动"),
                     _ => None,
                 };
-                return (None, Some("Front Seat with Client"), sec_label);
+                return (None, Some("与客人在前座互动"), sec_label);
             }
             if in_veh.is_none()
                 && st.client_ped != 0
@@ -3600,19 +3600,19 @@ fn compute_desired_prompts(
                 && entity_world_pos(st.client_ped).is_some_and(|cp| ppos.dist_2d(cp) <= 6.5)
             {
                 let prim_label = match st.spot_primary_target.map(|t| t.kind) {
-                    Some(FurnitureKind::CarHood) => "Use Car Hood with Client",
-                    Some(FurnitureKind::CarTrunk) => "Use Car Trunk with Client",
-                    Some(FurnitureKind::TruckBed) => "Use Truck Bed with Client",
-                    Some(FurnitureKind::CarSide) => "Use Car Side with Client",
-                    Some(FurnitureKind::Wall) => "Use Wall with Client",
-                    Some(FurnitureKind::Bed) => "Use Bed with Client",
-                    Some(FurnitureKind::Couch) => "Use Couch with Client",
-                    Some(FurnitureKind::Chair) => "Use Chair with Client",
-                    Some(FurnitureKind::Table) => "Use Table with Client",
-                    Some(FurnitureKind::Counter) => "Use Counter with Client",
-                    _ => "Start with Client",
+                    Some(FurnitureKind::CarHood) => "与客人在引擎盖互动",
+                    Some(FurnitureKind::CarTrunk) => "与客人在后备箱互动",
+                    Some(FurnitureKind::TruckBed) => "与客人在货箱互动",
+                    Some(FurnitureKind::CarSide) => "与客人在车侧互动",
+                    Some(FurnitureKind::Wall) => "与客人在墙边互动",
+                    Some(FurnitureKind::Bed) => "与客人在床上互动",
+                    Some(FurnitureKind::Couch) => "与客人在沙发互动",
+                    Some(FurnitureKind::Chair) => "与客人在椅子互动",
+                    Some(FurnitureKind::Table) => "与客人在桌子互动",
+                    Some(FurnitureKind::Counter) => "与客人在吧台互动",
+                    _ => "与客人开始互动",
                 };
-                return (Some(prim_label), None, Some("Cancel & Send Client Away"));
+                return (Some(prim_label), None, Some("取消并打发客人离开"));
             }
             return (None, None, None);
         }
@@ -3628,26 +3628,26 @@ fn compute_desired_prompts(
 
     match st.dance_mode {
         DanceMode::Pole { .. } => (
-            Some("Next Pole Move"),
+            Some("下一个钢管舞动作"),
             Some(match st.solo_outfit {
-                SoloOutfitStage::Clothed => "Strip Top",
-                SoloOutfitStage::TopOff => "Strip Naked",
-                SoloOutfitStage::FullNude => "Put Outfit Back On",
+                SoloOutfitStage::Clothed => "脱去上衣",
+                SoloOutfitStage::TopOff => "全部脱光",
+                SoloOutfitStage::FullNude => "穿回服装",
             }),
-            Some("Stop Dancing"),
+            Some("停止跳舞"),
         ),
         DanceMode::StreetTwerk => (
-            Some("Next Twerk Style"),
+            Some("下一种电臀舞风格"),
             Some(match st.solo_outfit {
-                SoloOutfitStage::Clothed => "Strip Top",
-                SoloOutfitStage::TopOff => "Strip Naked",
-                SoloOutfitStage::FullNude => "Put Outfit Back On",
+                SoloOutfitStage::Clothed => "脱去上衣",
+                SoloOutfitStage::TopOff => "全部脱光",
+                SoloOutfitStage::FullNude => "穿回服装",
             }),
-            Some("Stop Twerking"),
+            Some("停止电臀舞"),
         ),
         DanceMode::None => {
             if in_veh.is_none() && st.nearby_pole.is_some() {
-                (Some("Dance on Pole"), None, None)
+                (Some("跳钢管舞"), None, None)
             } else {
                 (None, None, None)
             }
@@ -3842,14 +3842,14 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                             st.last_car_pos = vpos;
                             st.last_car_check_ms = now_ms;
                             st.car_still_since_ms = 0;
-                            st.desired_blip_pos = Some((vpos, "Client", false));
+                            st.desired_blip_pos = Some((vpos, "客人", false));
                             set_desired_objective(
                                 &mut st,
-                                Some("A ~COLOR_MISSION_SIDE~client~s~ noticed you. Wait for him to pull over."),
+                                Some("一名~COLOR_MISSION_SIDE~客人~s~注意到了你，等他靠边停车。"),
                             );
                             undress::request_toast(
-                                "CLIENT APPROACHING",
-                                &format!("{} spotted you and is pulling up!", arch.name),
+                                "客人靠近",
+                                &format!("{} 注意到了你，正在靠边停车！", arch.name),
                                 3.5,
                             );
                             tracing::info!(
@@ -4176,8 +4176,8 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 r.after_immediate.total.max(r.before.total + amt as i64)
             };
             undress::request_toast(
-                "ESCORT PAYOUT",
-                &format!("Client paid you +${amt} (Cash: ${display_bal})"),
+                "伴游收入",
+                &format!("客人支付了 +${amt}（当前现金：${display_bal}）"),
                 4.5,
             );
         } else {

@@ -170,9 +170,9 @@ fn run_gui() -> i32 {
     let picked = match auto_detect_game_dir() {
         Some(p) => {
             let ans = rfd::MessageDialog::new()
-                .set_title("VISF — Pester & Fappages UI Art Patcher")
+                .set_title("VISF — Pester & Fappages 界面美术补丁工具")
                 .set_description(&format!(
-                    "Detected the Xbox title folder:\n{}\n\nUse this folder? (Click No to pick a different folder.)",
+                    "检测到游戏目录：\n{}\n\n是否使用此目录？（点击“否”可手动选择其他目录）",
                     p.display()
                 ))
                 .set_buttons(rfd::MessageButtons::YesNoCancel)
@@ -180,7 +180,7 @@ fn run_gui() -> i32 {
             match ans {
                 rfd::MessageDialogResult::Yes => p,
                 rfd::MessageDialogResult::No => match rfd::FileDialog::new()
-                    .set_title("Select your the Xbox title game folder (containing data\\ttdb\\ui\\ttdb_ui.ttpf)")
+                    .set_title("请选择游戏目录（包含 data\\ttdb\\ui\\ttdb_ui.ttpf）")
                     .pick_folder()
                 {
                     Some(d) => d,
@@ -190,7 +190,7 @@ fn run_gui() -> i32 {
             }
         }
         None => match rfd::FileDialog::new()
-            .set_title("Select your the Xbox title game folder (containing data\\ttdb\\ui\\ttdb_ui.ttpf)")
+            .set_title("请选择游戏目录（包含 data\\ttdb\\ui\\ttdb_ui.ttpf）")
             .pick_folder()
         {
             Some(d) => d,
@@ -202,9 +202,9 @@ fn run_gui() -> i32 {
     match info.state {
         PatchState::Stock => {
             let ok = rfd::MessageDialog::new()
-                .set_title("Apply Pester & Fappages UI Art Patch?")
+                .set_title("应用 Pester & Fappages 界面美术补丁？")
                 .set_description(&format!(
-                    "Found the Xbox title UI archive:\n{}\n\nThis will:\n• Back up your original file to ttdb_ui.ttpf.bbc-orig\n• Patch ONLY 52 unused slots with 50 AI Pester dating profile portraits + custom Pester (flame) and Fappages (\"FP\") phone app icons\n• Leave all stock game UI, missions, and HUD textures untouched\n\nMake sure the Xbox title is closed. Continue?",
+                    "已找到原版界面资源包：\n{}\n\n本操作将会：\n• 备份原文件至 ttdb_ui.ttpf.bbc-orig\n• 仅替换 52 个闲置槽位（50 张 Pester 交友头像 + Pester 与 Fappages 手机应用图标）\n• 保持原版界面、任务与 HUD 贴图完好无损\n\n请确保游戏已关闭。是否继续？",
                     info.ttpf_path.display()
                 ))
                 .set_buttons(rfd::MessageButtons::YesNo)
@@ -217,9 +217,9 @@ fn run_gui() -> i32 {
             match apply_patch_in_place(&picked, |m| println!("  {m}")) {
                 Ok(rep) => {
                     rfd::MessageDialog::new()
-                        .set_title("Pester & Fappages UI Art Patch Complete")
+                        .set_title("Pester & Fappages 补丁安装完成")
                         .set_description(&format!(
-                            "Successfully patched {} slots in {:.1}s!\n\nFile: {}\nOriginal backup saved as ttdb_ui.ttpf.bbc-orig.\n\nLaunch the Xbox title normally — Pester portraits and custom Pester & Fappages app icons will now appear on Jason's phone.",
+                            "已成功修补 {} 个槽位，耗时 {:.1} 秒！\n\n文件：{}\n原文件备份已保存为 ttdb_ui.ttpf.bbc-orig。\n\n正常启动游戏即可在手机上看到 Pester 头像和自定义应用图标。",
                             rep.slots_patched,
                             t0.elapsed().as_secs_f64(),
                             info.ttpf_path.display(),
@@ -231,7 +231,7 @@ fn run_gui() -> i32 {
                 Err(e) => {
                     rfd::MessageDialog::new()
                         .set_level(rfd::MessageLevel::Error)
-                        .set_title("Patch Failed")
+                        .set_title("补丁应用失败")
                         .set_description(&e)
                         .set_buttons(rfd::MessageButtons::Ok)
                         .show();
@@ -242,9 +242,9 @@ fn run_gui() -> i32 {
         PatchState::Patched => {
             if info.backup_exists {
                 let ans = rfd::MessageDialog::new()
-                    .set_title("Already Patched")
+                    .set_title("已安装补丁")
                     .set_description(&format!(
-                        "The Pester & Fappages UI art patch is ALREADY installed at:\n{}\n\nDo you want to RESTORE the original stock ttdb_ui.ttpf from backup?",
+                        "Pester & Fappages 界面美术补丁已安装在：\n{}\n\n是否从备份还原原版 ttdb_ui.ttpf？",
                         info.ttpf_path.display()
                     ))
                     .set_buttons(rfd::MessageButtons::YesNo)
@@ -253,15 +253,15 @@ fn run_gui() -> i32 {
                     match restore_original(&picked, |m| println!("  {m}")) {
                         Ok(()) => {
                             rfd::MessageDialog::new()
-                                .set_title("Restored Original UI Archive")
-                                .set_description("Original stock ttdb_ui.ttpf has been restored.")
+                                .set_title("已还原原版界面包")
+                                .set_description("已成功还原原版 ttdb_ui.ttpf。")
                                 .set_buttons(rfd::MessageButtons::Ok)
                                 .show();
                         }
                         Err(e) => {
                             rfd::MessageDialog::new()
                                 .set_level(rfd::MessageLevel::Error)
-                                .set_title("Restore Failed")
+                                .set_title("还原失败")
                                 .set_description(&e)
                                 .set_buttons(rfd::MessageButtons::Ok)
                                 .show();
@@ -271,9 +271,9 @@ fn run_gui() -> i32 {
                 }
             } else {
                 rfd::MessageDialog::new()
-                    .set_title("Already Patched")
+                    .set_title("已安装补丁")
                     .set_description(&format!(
-                        "The Pester & Fappages UI art patch is already installed at:\n{}",
+                        "Pester & Fappages 界面美术补丁已安装在：\n{}",
                         info.ttpf_path.display()
                     ))
                     .set_buttons(rfd::MessageButtons::Ok)
@@ -284,9 +284,9 @@ fn run_gui() -> i32 {
         PatchState::NotFound | PatchState::Unknown => {
             rfd::MessageDialog::new()
                 .set_level(rfd::MessageLevel::Error)
-                .set_title("Cannot Patch Folder")
+                .set_title("无法修补此目录")
                 .set_description(&format!(
-                    "{}\n\nPlease pick your the Xbox title game folder (the folder containing data\\ttdb\\ui\\ttdb_ui.ttpf).",
+                    "{}\n\n请选择正确的游戏目录（包含 data\\ttdb\\ui\\ttdb_ui.ttpf）。",
                     info.detail
                 ))
                 .set_buttons(rfd::MessageButtons::Ok)

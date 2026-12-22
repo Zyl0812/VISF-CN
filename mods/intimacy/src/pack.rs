@@ -667,8 +667,13 @@ pub fn load_pack_dir(dir: &Path) -> Result<AnimPack, String> {
             || lbl_l.contains("face sit")
             || sid_l.contains("licking_pussy")
             || lbl_l.contains("eating out")
-            || lbl_l.contains("pussy lick");
-        let inferred_69 = sid_l.contains("69") || lbl_l.contains("69") || sid_l.contains("sixtynine");
+            || lbl_l.contains("pussy lick")
+            || lbl_l.contains("舔阴")
+            || lbl_l.contains("颜面骑乘");
+        let inferred_69 = sid_l.contains("69")
+            || lbl_l.contains("69")
+            || sid_l.contains("sixtynine")
+            || sid_l.contains("sixty_nine");
         let inferred_f2m = !inferred_m2f
             && !inferred_69
             && (sid_l.contains("oral")
@@ -679,7 +684,9 @@ pub fn load_pack_dir(dir: &Path) -> Result<AnimPack, String> {
                 || lbl_l.contains("deepthroat")
                 || sid_l.contains("facefuck")
                 || lbl_l.contains("facefuck")
-                || sid_l.contains("hj_lick"));
+                || sid_l.contains("hj_lick")
+                || lbl_l.contains("口交")
+                || lbl_l.contains("深喉"));
         let default_oral = if inferred_f2m || inferred_m2f || inferred_69 { 1.0 } else { 0.0 };
         let oral_mouth_open = json_f32_field(obj, "oral_mouth_open").unwrap_or(default_oral).clamp(0.0, 1.5);
         let oral_role = match json_str_field(obj, "oral_role").as_deref() {
@@ -692,11 +699,13 @@ pub fn load_pack_dir(dir: &Path) -> Result<AnimPack, String> {
             _ if oral_mouth_open > 0.005 => OralRole::FemaleToMale,
             _ => OralRole::None,
         };
-        let is_anal = sid_l.contains("anal") || lbl_l.contains("anal");
+        let is_anal = sid_l.contains("anal") || lbl_l.contains("anal") || lbl_l.contains("肛交");
         let is_explicit_penetration = sid_l.contains("missionary")
             || lbl_l.contains("missionary")
+            || sid_l.contains("_miss")
             || sid_l.contains("cowgirl")
             || lbl_l.contains("cowgirl")
+            || sid_l.contains("_cg")
             || sid_l.contains("doggy")
             || lbl_l.contains("doggy")
             || sid_l.contains("spoon")
@@ -720,7 +729,12 @@ pub fn load_pack_dir(dir: &Path) -> Result<AnimPack, String> {
             || sid_l.contains("seated_sex")
             || sid_l.contains("bedtime")
             || sid_l.contains("side_by_side")
-            || sid_l.contains("sideways");
+            || sid_l.contains("sideways")
+            || lbl_l.contains("传教士")
+            || lbl_l.contains("女上位")
+            || lbl_l.contains("骑乘")
+            || lbl_l.contains("后入")
+            || lbl_l.contains("勺式");
         let is_foreplay_only = !is_explicit_penetration
             && (sid_l.contains("boobjob")
                 || lbl_l.contains("boobjob")
@@ -740,7 +754,11 @@ pub fn load_pack_dir(dir: &Path) -> Result<AnimPack, String> {
                 || sid_l.contains("clit")
                 || lbl_l.contains("clit")
                 || sid_l.contains("seduction")
-                || lbl_l.contains("seduction"));
+                || lbl_l.contains("seduction")
+                || lbl_l.contains("乳交")
+                || lbl_l.contains("手交")
+                || lbl_l.contains("接吻")
+                || lbl_l.contains("前戏"));
         let contact_mode = match json_str_field(obj, "contact_mode").as_deref() {
             Some("none") => ContactMode::None,
             Some("foreplay") | Some("kiss") | Some("breast") => ContactMode::Foreplay,

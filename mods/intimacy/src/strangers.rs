@@ -127,14 +127,14 @@ const NAMES: [&str; 64] = [
 
 /// Public pickup spots: nobody is asked to wait inside a club.
 const SPOTS: [(Vec3, &str); 8] = [
-    (pester::GYM_AJAX_POS, "North Vice Beach"),
-    (pester::GYM_VENUS_POS, "South Beach"),
-    (pester::GYM_ZENITH_POS, "Downtown South"),
-    (pester::GYM_DYNAMIX_POS, "Crosstown"),
-    (pester::SPOT_OCEAN_BEACH_POS, "Ocean Beach"),
-    (pester::SPOT_RICO_HUXLEY_POS, "the Rico Huxley Hotel"),
-    (pester::CLUB_THE_VAULT_POS, "The Vault"),
-    (pester::CLUB_DOIGT_DOR_POS, "Doigt d'Or"),
+    (pester::GYM_AJAX_POS, "北罪恶海滩"),
+    (pester::GYM_VENUS_POS, "南海滩"),
+    (pester::GYM_ZENITH_POS, "市中心南区"),
+    (pester::GYM_DYNAMIX_POS, "跨城区"),
+    (pester::SPOT_OCEAN_BEACH_POS, "海洋海滩"),
+    (pester::SPOT_RICO_HUXLEY_POS, "里科·赫胥黎酒店"),
+    (pester::CLUB_THE_VAULT_POS, "金库夜店"),
+    (pester::CLUB_DOIGT_DOR_POS, "金指夜店"),
 ];
 
 #[derive(Clone, Debug, PartialEq)]
@@ -352,8 +352,8 @@ fn labels(i: usize) -> &'static Labels {
             let name = NAMES[i];
             Labels {
                 name: CString::new(name).unwrap(),
-                matched: CString::new(format!("Message {name} on WhatUp!")).unwrap(),
-                invite: CString::new(format!("Meet up with {name}?")).unwrap(),
+                matched: CString::new(format!("在 WhatUp! 给 {name} 发消息")).unwrap(),
+                invite: CString::new(format!("要和 {name} 见面吗？")).unwrap(),
             }
         })
     })[i]
@@ -364,7 +364,7 @@ pub fn details(slot: usize) -> Option<String> {
         b.people.iter().find(|p| p.slot == slot).map(|p| {
             let (_, area) = nearest_spot(Vec3::new(p.pos[0], p.pos[1], p.pos[2]));
             format!(
-                "Met near {area} on {}. Press Y or Delete twice to remove.",
+                "{} 在{area}附近相识。连按两次 Y 或 Delete 可删除。",
                 day_text(p.met_day)
             )
         })
@@ -373,9 +373,6 @@ pub fn details(slot: usize) -> Option<String> {
 
 /// Calendar date from days since 1970 (Howard Hinnant's algorithm).
 fn day_text(day: u64) -> String {
-    const M: [&str; 12] = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
     let z = day as i64 + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z.rem_euclid(146_097);
@@ -384,7 +381,7 @@ fn day_text(day: u64) -> String {
     let mp = (5 * doy + 2) / 153;
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
     let y = yoe + era * 400 + (m <= 2) as i64;
-    format!("{} {} {y}", doy - (153 * mp + 2) / 5 + 1, M[(m - 1) as usize])
+    format!("{y}年{m}月{}日", doy - (153 * mp + 2) / 5 + 1)
 }
 
 fn nearest_spot(p: Vec3) -> (Vec3, &'static str) {
@@ -404,38 +401,38 @@ fn card(p: &Person) -> PesterProfile {
         display_name_cstr: &l.name,
         card_name_cstr: &l.name,
         occupation_cstr: if p.is_club {
-            c"Met at a club"
+            c"夜店相识"
         } else {
-            c"Met on the street"
+            c"街头相识"
         },
-        bio_cstr: c"Press Y or Delete twice to remove.",
+        bio_cstr: c"连按两次 Y 或 Delete 可删除联系人。",
         matched_cstr: &l.matched,
         model_key: p.model_key,
         outfit_id: None,
         portrait_tex_id: SLOT_TEX[p.slot],
         pickup_pos: if p.is_club { spot } else { met },
-        pickup_area_name: if p.is_club { area } else { "the spot where you met" },
+        pickup_area_name: if p.is_club { area } else { "初次相识的地方" },
         nude_profile: undress::detect_ambient_female_profile_from_worn(&p.pieces)
             .unwrap_or_else(FemaleNudeProfile::lucia_default),
-        chat_opening_cstr: c"Hey you! Wasn't sure you'd ever text me. What are you up to?",
+        chat_opening_cstr: c"嗨！还以为你不会给我发消息呢。在忙什么呢？",
         chat_resp_cstr: &l.invite,
-        chat_reply_crib_cstr: c"Yeah, I'm free. Send me the address, I'm on my way!",
+        chat_reply_crib_cstr: c"有空呀，把地址发我，我马上过来！",
         chat_reply_spot_cstr: if p.is_club {
-            c"Sure! Pick me up at the spot I sent you."
+            c"好呀！来我发你的那个地方接我吧。"
         } else {
-            c"Sure! I'm right where we met, come pick me up."
+            c"好呀！我就在咱俩认识的地方，来接我吧。"
         },
     }
 }
 
 fn nobody() -> PesterProfile {
     PesterProfile {
-        display_name: "Nobody yet",
-        display_name_cstr: c"Nobody yet",
-        card_name_cstr: c"Nobody yet",
-        occupation_cstr: c"Strangers you pick up show up here",
-        bio_cstr: c"Flirt with someone on the street or in a club. If she says yes, she gets saved here.",
-        matched_cstr: c"Nobody yet",
+        display_name: "暂无联系人",
+        display_name_cstr: c"暂无联系人",
+        card_name_cstr: c"暂无联系人",
+        occupation_cstr: c"你搭讪过的女生会显示在这里",
+        bio_cstr: c"在街头或夜店向女生搭讪，对方答应后就会自动保存到这里。",
+        matched_cstr: c"暂无联系人",
         model_key: 0,
         portrait_tex_id: SLOT_TEX[CAPACITY],
         outfit_id: None,
@@ -523,21 +520,21 @@ pub fn remember(ped: usize, model_key: u64, pos: Vec3, is_club: bool) -> Option<
     let seed = since.as_nanos() as u64 ^ model_key.rotate_left(17);
     let result = with_book(|b| {
         if b.read_only {
-            return Err("Could not read contacts. Your original file was left alone.");
+            return Err("无法读取联系人文件，原文件已保留未改动。");
         }
         let (slot, name, fresh) = if let Some(i) = b.people.iter().position(|p| same_person(p, model_key, &pieces)) {
             (b.people[i].slot, b.roster.as_ref().unwrap()[i].display_name, false)
         } else {
             let Some(slot) = b.free_slot() else {
                 return Err(if b.people.len() == CAPACITY {
-                    "Your list is full. Remove a contact and restart to free space."
+                    "联系人列表已满。请删除一位联系人并重启游戏以释放空间。"
                 } else {
-                    "Restart the game to reuse removed contacts' photo slots."
+                    "请重启游戏以复用已删除联系人的头像槽位。"
                 });
             };
             // Never let an orphaned portrait pass to a newly assigned contact.
             if !art::clear(slot) {
-                return Err("Could not clear an old photo. Check the Strangers folder.");
+                return Err("无法清除旧头像，请检查 strangers 文件夹。");
             }
             let taken = b.people.iter().map(|p| p.name.as_str()).collect();
             let name = pick_name(&taken, seed);
@@ -552,12 +549,12 @@ pub fn remember(ped: usize, model_key: u64, pos: Vec3, is_club: bool) -> Option<
                 pieces,
             };
             if from_line(&to_line(&p)).is_none() {
-                return Err("Could not read this outfit.");
+                return Err("无法读取当前服装数据。");
             }
             b.people.push(p);
             if !save_people(b) {
                 b.people.pop();
-                return Err("Could not save this contact. Check the Strangers folder.");
+                return Err("无法保存联系人，请检查 strangers 文件夹。");
             }
             refresh(b);
             (slot, name, true)
@@ -567,12 +564,12 @@ pub fn remember(ped: usize, model_key: u64, pos: Vec3, is_club: bool) -> Option<
     });
     match result {
         Err(msg) => {
-            undress::request_toast("STRANGERS", msg, 4.5);
+            undress::request_toast("陌生人通讯录", msg, 4.5);
             None
         }
         Ok((slot, name, fresh, generation)) => {
             if fresh {
-                undress::request_toast("STRANGERS", &format!("{name} was added to your phone."), 4.0);
+                undress::request_toast("陌生人通讯录", &format!("已将 {name} 添加到你的手机。"), 4.0);
             }
             tracing::info!("intimacy/strangers: contact {name}, slot={slot}, new={fresh}");
             if !art::has_photo(slot) {
@@ -592,19 +589,19 @@ pub fn forget(tex: u64) {
             return None;
         };
         if b.read_only || !art::clear(slot) {
-            return Some("Could not clear the portrait. Contact kept.".to_owned());
+            return Some("无法清除头像，联系人已保留。".to_owned());
         }
         b.generation[slot] = b.generation[slot].wrapping_add(1);
         let p = b.people.remove(i);
         if !save_people(b) {
             b.people.insert(i, p);
-            return Some("Picture cleared but the contact could not be removed.".to_owned());
+            return Some("头像已清除，但未能移除联系人记录。".to_owned());
         }
         refresh(b);
-        Some(format!("{} was removed.", p.name))
+        Some(format!("已移除联系人 {}。", p.name))
     });
     if let Some(s) = result {
-        undress::request_toast("STRANGERS", &s, 3.0);
+        undress::request_toast("陌生人通讯录", &s, 3.0);
     }
 }
 
@@ -777,9 +774,9 @@ mod tests {
 
     #[test]
     fn dates_read_right() {
-        assert_eq!(day_text(0), "1 Jan 1970");
-        assert_eq!(day_text(19_782), "29 Feb 2024");
-        assert_eq!(day_text(20_804), "17 Dec 2026");
+        assert_eq!(day_text(0), "1970年1月1日");
+        assert_eq!(day_text(19_782), "2024年2月29日");
+        assert_eq!(day_text(20_804), "2026年12月17日");
     }
 
     #[test]

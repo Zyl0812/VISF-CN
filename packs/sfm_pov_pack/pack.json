@@ -1,12 +1,12 @@
 {
   "id": "sfm_pov_pack",
-  "name": "SFM First-Person POV Pack (7 Positions)",
+  "name": "SFM 第一人称视角包（7 种）",
   "anchor_type": "bed",
   "first_person_pack": true,
   "stages": [
     {
       "id": "01_sfm_doggy_pov",
-      "label": "SFM Doggy POV (Z1G3D 1:1)",
+      "label": "第一人称后入（SFM）",
       "file": "01_sfm_doggy_pov.panim",
       "default_speed": 1.22,
       "default_cam": "pov",
@@ -26,7 +26,7 @@
     },
     {
       "id": "02_sfm_blowjob_pov",
-      "label": "SFM Kneeling Blowjob POV",
+      "label": "第一人称跪姿口交（SFM）",
       "file": "02_sfm_blowjob_pov.panim",
       "default_speed": 1.15,
       "strip": "full",
@@ -47,7 +47,7 @@
     },
     {
       "id": "03_sfm_missionary_pov",
-      "label": "SFM Mating Press POV",
+      "label": "第一人称种付压制（SFM）",
       "file": "03_sfm_missionary_pov.panim",
       "default_speed": 1.16,
       "strip": "full",
@@ -66,7 +66,7 @@
     },
     {
       "id": "04_sfm_cowgirl_pov",
-      "label": "SFM Cowgirl Ride POV",
+      "label": "第一人称女上位（SFM）",
       "file": "04_sfm_cowgirl_pov.panim",
       "default_speed": 1.15,
       "strip": "full",
@@ -85,7 +85,7 @@
     },
     {
       "id": "05_sfm_reverse_cowgirl_pov",
-      "label": "SFM Reverse Cowgirl POV",
+      "label": "第一人称逆女上位（SFM）",
       "file": "05_sfm_reverse_cowgirl_pov.panim",
       "default_speed": 1.18,
       "strip": "full",
@@ -104,7 +104,7 @@
     },
     {
       "id": "06_sfm_prone_bone_pov",
-      "label": "SFM Prone Bone POV",
+      "label": "第一人称俯卧后入（SFM）",
       "file": "06_sfm_prone_bone_pov.panim",
       "default_speed": 1.18,
       "strip": "full",
@@ -123,7 +123,7 @@
     },
     {
       "id": "07_sfm_standing_rear_pov",
-      "label": "SFM Standing Rear POV",
+      "label": "第一人称站立后入（SFM）",
       "file": "07_sfm_standing_rear_pov.panim",
       "default_speed": 1.18,
       "strip": "full",

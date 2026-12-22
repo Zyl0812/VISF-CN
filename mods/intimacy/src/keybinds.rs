@@ -174,11 +174,11 @@ impl Preset {
 
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Default => "Default (Full KB)",
-            Self::Tkl => "TKL / 60% (No Numpad)",
-            Self::VodkaSafe => "VODKA-Safe (No F7/F10)",
-            Self::VodkaTkl => "VODKA + TKL",
-            Self::Custom => "Custom (intimacy-keys.ini)",
+            Self::Default => "默认（全尺寸键盘）",
+            Self::Tkl => "TKL / 60%（无小键盘）",
+            Self::VodkaSafe => "VODKA 安全预设（避开 F7/F10）",
+            Self::VodkaTkl => "VODKA + 无小键盘",
+            Self::Custom => "自定义（intimacy-keys.ini）",
         }
     }
 
@@ -1523,14 +1523,14 @@ pub fn choice_values(action: Action) -> Vec<String> {
     let is_prompt_action = matches!(action, Action::SpendTime | Action::SendHome);
     let fmt = |kp: KeyPair| {
         if is_prompt_action && kp == KeyPair::NONE {
-            "Game Prompt (Default)".to_owned()
+            "游戏默认提示键".to_owned()
         } else {
             kp.format_ini()
         }
     };
     let mut vals: Vec<String> = opts.iter().map(|&kp| fmt(kp)).collect();
     if !opts.contains(&cur) {
-        vals.push(format!("Custom ({})", cur.format_ini()));
+        vals.push(format!("自定义（{}）", cur.format_ini()));
     }
     vals
 }
@@ -1698,14 +1698,14 @@ pub fn pad_choice_values(action: PadAction) -> Vec<String> {
     let is_prompt_action = matches!(action, PadAction::SpendTime | PadAction::SendHome);
     let fmt = |pb: PadBind| {
         if is_prompt_action && pb == PadBind::NONE {
-            "Game Prompt (Default)".to_owned()
+            "游戏默认提示键".to_owned()
         } else {
             pb.format_display()
         }
     };
     let mut vals: Vec<String> = opts.iter().map(|&pb| fmt(pb)).collect();
     if !opts.contains(&cur) {
-        vals.push(format!("Custom ({})", cur.format_display()));
+        vals.push(format!("自定义（{}）", cur.format_display()));
     }
     vals
 }

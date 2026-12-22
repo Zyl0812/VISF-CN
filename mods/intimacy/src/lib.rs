@@ -96,9 +96,9 @@ static START_INSTANT: OnceLock<Instant> = OnceLock::new();
 static ENABLED: AtomicBool = AtomicBool::new(false);
 static AUTO_UNDRESS: AtomicBool = AtomicBool::new(true);
 static SCENE_TOASTS: AtomicBool = AtomicBool::new(true);
-const HAPTICS_NAMES: &[&str] = &["Off", "Subtle", "Medium", "Strong"];
+const HAPTICS_NAMES: &[&str] = &["关闭", "轻微", "中等", "强烈"];
 const HAPTICS_GAINS: &[f32] = &[0.0, 0.55, 0.90, 1.30];
-const RUMBLE_NAMES: &[&str] = &["Off", "Low", "Medium", "High"];
+const RUMBLE_NAMES: &[&str] = &["关闭", "低", "中", "高"];
 const RUMBLE_SCALES: &[f32] = &[0.0, 0.32, 0.62, 1.00];
 static DS_HAPTICS_CHOICE: AtomicUsize = AtomicUsize::new(2);
 static PELVIS_IMPACT: Mutex<haptics::PelvisImpactTracker> =
@@ -739,8 +739,8 @@ fn start_scene(
                 );
                 native_ui::dismiss_kitchen_choice_modal();
                 undress::request_toast(
-                    "VISF - MISSING PACK",
-                    &format!("No '{want}' furniture animation pack found in mods\\intimacy\\packs\\!"),
+                    "VISF - 缺少动作包",
+                    &format!("在 mods\\intimacy\\packs\\ 中未找到“{want}”家具动作包！"),
                     6.0,
                 );
             } else {
@@ -751,8 +751,8 @@ fn start_scene(
                 native_ui::dismiss_kitchen_choice_modal();
                 mandy_sink::release_modal_pause_token();
                 undress::request_toast(
-                    "VISF - MISSING PACKS",
-                    "Animation packs not found! Extract mods\\intimacy\\packs\\ into your LARP folder or reinstall via BBC Mod Manager.",
+                    "VISF - 缺少动作包",
+                    "未找到动作包！请将 mods\\intimacy\\packs\\ 解压到 LARP/VODKA 目录，或通过模组管理器重装。",
                     8.0,
                 );
             }
@@ -854,15 +854,15 @@ fn start_scene(
 
     let companion_name = bootycall::active_companion_name();
     if player_is_actor1 {
-        let male_pov = format!("{companion_name} POV");
-        camera::set_pov_labels(&male_pov, "Lucia POV");
+        let male_pov = format!("{companion_name} 第一人称");
+        camera::set_pov_labels(&male_pov, "卢西亚第一人称");
     } else {
         let fem_pov = if is_mandy_ped(actor1) {
-            "Mandy POV".to_string()
+            "曼迪第一人称".to_string()
         } else {
-            format!("{companion_name} POV")
+            format!("{companion_name} 第一人称")
         };
-        camera::set_pov_labels("Jason POV", &fem_pov);
+        camera::set_pov_labels("杰森第一人称", &fem_pov);
     }
     camera::set_scene(true, anchor, anchor_yaw, actor0, actor1);
     camera::on_pack_stage_changed(first_person_pack, contact_mode, oral_role);
@@ -941,20 +941,20 @@ fn start_scene(
     face::start_scene(&stage_id, &stage_label, oral_mouth_open, oral_role, speed, now);
     DIAG_FOLLOWUP_AT_MS.store(now + 4500, Ordering::Relaxed);
     let outfit_tag = if bikini_mode {
-        " [Bikini]"
+        " [比基尼]"
     } else if applied_strip == StripLevel::Full {
-        " [Nude]"
+        " [全裸]"
     } else {
         ""
     };
     let anchor_tag = match anchor_filter {
-        Some("bed") => "[Bed] ",
-        Some("couch") => "[Couch] ",
-        Some("chair") => "[Chair] ",
-        Some("table") => "[Table] ",
-        Some("wall") => "[Wall] ",
-        Some("car_front") => "[Front Seat] ",
-        Some("car_rear") => "[Backseat] ",
+        Some("bed") => "[床] ",
+        Some("couch") => "[沙发] ",
+        Some("chair") => "[椅子] ",
+        Some("table") => "[桌子] ",
+        Some("wall") => "[墙壁] ",
+        Some("car_front") => "[前排] ",
+        Some("car_rear") => "[后排] ",
         _ => "",
     };
     let (pack_pos, pack_total) = packs()
@@ -971,13 +971,13 @@ fn start_scene(
         })
         .unwrap_or((1, 1));
     let pack_tag = if pack_total > 1 {
-        format!("Pack {pack_pos}/{pack_total}: {pack_name} | ")
+        format!("动作包 {pack_pos}/{pack_total}：{pack_name} | ")
     } else {
         String::new()
     };
     scene_toast(
-        "INTIMACY",
-        &format!("{anchor_tag}{pack_tag}{stage_label}{outfit_tag} [1/{stage_total}] | [/]: stage | \\/Ins (L1/LB+X/A): pack | L1/LB+Circle/B: exit"),
+        "亲密互动",
+        &format!("{anchor_tag}{pack_tag}{stage_label}{outfit_tag} [1/{stage_total}] | [/] 切姿势 | \\/Ins (L1/LB+X/A) 切包 | L1/LB+Circle/B 退出"),
         6.0,
     );
     tracing::info!(
@@ -1145,13 +1145,13 @@ fn switch_stage(delta: isize, whole_pack: bool) {
             }
         }
         let toast_body = if crossed_pack && pack_total > 1 {
-            format!("{pack_name} (Pack {pack_pos}/{pack_total}) — {label} [{}/{stage_total}]", new_idx + 1)
+            format!("{pack_name}（动作包 {pack_pos}/{pack_total}）— {label} [{}/{stage_total}]", new_idx + 1)
         } else if pack_total > 1 {
-            format!("{label} [{}/{stage_total}] (Pack {pack_pos}/{pack_total})", new_idx + 1)
+            format!("{label} [{}/{stage_total}]（动作包 {pack_pos}/{pack_total}）", new_idx + 1)
         } else {
             format!("{label} [{}/{stage_total}]", new_idx + 1)
         };
-        scene_toast("INTIMACY", &toast_body, if crossed_pack { 4.5 } else { 3.5 });
+        scene_toast("亲密互动", &toast_body, if crossed_pack { 4.5 } else { 3.5 });
         let now = now_ms();
         haptics::trigger_stage_pulse();
         trigger_pad_rumble_fallback(75, 95.0);
@@ -1220,7 +1220,7 @@ fn stop_scene(reason: &str) {
     bootycall::on_scene_stopped(reason == "user exit");
     escort::on_scene_stopped(reason == "user exit");
     strip_club::on_scene_stopped(reason == "user exit");
-    scene_toast("INTIMACY", "Scene ended - outfits & controls restored", 3.0);
+    scene_toast("亲密互动", "场景已结束 — 已恢复服装与控制", 3.0);
     tracing::info!("intimacy: scene STOPPED ({reason}); outfits & camera restored");
 }
 
@@ -1683,9 +1683,9 @@ fn tick_frame() {
             let mv_mod = binds.move_mod_mask();
             if pad_act_ex(keybinds::PadAction::ResetPos, freeroam_mods) {
                 if escort::nudge_active_pole_dance(Vec3::ZERO, 0.0, true) {
-                    undress::request_toast("POSITION", "Pole dance position reset", 2.0);
+                    undress::request_toast("位置", "钢管舞位置已重置", 2.0);
                 } else if strip_club::nudge_active_lap_dance(Vec3::ZERO, 0.0, true) {
-                    undress::request_toast("POSITION", "Lap dance position reset", 2.0);
+                    undress::request_toast("位置", "膝上舞位置已重置", 2.0);
                 }
             } else if pad.connected() && mv_mod != 0 && pad.held(mv_mod) {
                 let (lx, ly) = pad.left_stick();
@@ -1758,15 +1758,15 @@ fn tick_frame() {
                             mandy_sink::set_mission_paused(true);
                             native_ui::open_kitchen_choice_modal(true);
                         } else if is_lucia {
-                            let name = if rva::is_jason_ped(ped) { "Jason" } else { bootycall::active_companion_name() };
+                            let name = if rva::is_jason_ped(ped) { "杰森" } else { bootycall::active_companion_name() };
                             native_ui::open_companion_crib_choice_modal(name, false, true);
                         } else if rva::is_lucia_ped(ped) {
-                            native_ui::open_companion_crib_choice_modal("Lucia", false, false);
+                            native_ui::open_companion_crib_choice_modal("卢西亚", false, false);
                         } else {
                             native_ui::open_kitchen_choice_modal(false);
                         }
                     } else {
-                        undress::request_toast("INTIMACY", "No partner NPC nearby", 3.0);
+                        undress::request_toast("亲密互动", "附近没有可互动的伴侣 NPC", 3.0);
                     }
                 }
             }
@@ -1803,7 +1803,7 @@ fn tick_frame() {
                             None,
                         );
                     } else {
-                        undress::request_toast("INTIMACY", "No partner NPC nearby (within 8m)", 3.0);
+                        undress::request_toast("亲密互动", "附近 8 米内没有可互动的伴侣 NPC", 3.0);
                         tracing::info!("intimacy: quick-start pressed but no nearby partner ped found within 8 m");
                     }
                 }
@@ -1841,7 +1841,7 @@ fn tick_frame() {
         }
         PendingExitStep::Armed { exit_at_ms } => {
             PENDING_USER_EXIT_AT_MS.store(exit_at_ms, Ordering::Release);
-            scene_toast("INTIMACY", "Ending scene...", 0.6);
+            scene_toast("亲密互动", "正在结束场景...", 0.6);
             tracing::info!(
                 "intimacy: user exit requested -> ending scene in {USER_EXIT_DELAY_MS}ms"
             );
@@ -1874,7 +1874,7 @@ fn tick_frame() {
             USER_SPEED.store(s.speed.to_bits(), Ordering::Relaxed);
             audio::update_speed(s.speed);
             face::update_speed(s.speed);
-            scene_toast("INTIMACY", &format!("Speed: {:.1}x", s.speed), 2.0);
+            scene_toast("亲密互动", &format!("播放速度：{:.1}x", s.speed), 2.0);
             tracing::info!("intimacy: speed -> {:.2}x", s.speed);
         }
     } else if check_kb_scene(keybinds::Action::SpeedDown, &mut wheel_consumed)
@@ -1885,7 +1885,7 @@ fn tick_frame() {
             USER_SPEED.store(s.speed.to_bits(), Ordering::Relaxed);
             audio::update_speed(s.speed);
             face::update_speed(s.speed);
-            scene_toast("INTIMACY", &format!("Speed: {:.1}x", s.speed), 2.0);
+            scene_toast("亲密互动", &format!("播放速度：{:.1}x", s.speed), 2.0);
             tracing::info!("intimacy: speed -> {:.2}x", s.speed);
         }
     }
@@ -1894,7 +1894,7 @@ fn tick_frame() {
     {
         let m = camera::cycle_mode();
         let lbl = m.label();
-        scene_toast("CAMERA", &lbl, 2.5);
+        scene_toast("镜头", &lbl, 2.5);
         tracing::info!("intimacy: camera -> {lbl}");
     }
     if check_kb_scene(keybinds::Action::CycleOutfit, &mut wheel_consumed)
@@ -1916,25 +1916,25 @@ fn tick_frame() {
             if player_is_actor1 {
                 undress::request_strip(actor0, StripLevel::BottomsOnly, false);
                 undress::request_strip(actor1, StripLevel::Bikini, true);
-                "Keep Outfits"
+                "保留双方服装"
             } else {
                 undress::request_strip(actor0, StripLevel::Full, false);
                 undress::request_strip(actor1, StripLevel::Bikini, true);
-                if is_mandy_ped(actor1) { "Mandy's Bikini" } else { "Partner's Outfit" }
+                if is_mandy_ped(actor1) { "曼迪的比基尼" } else { "保留伴侣服装" }
             }
         } else if next == StripLevel::None {
             undress::request_restore_all();
-            "Original Outfits"
+            "恢复原服装"
         } else if next == StripLevel::Top {
             undress::request_strip(actor0, StripLevel::Top, false);
             undress::request_strip(actor1, StripLevel::Top, true);
-            "Top Off"
+            "仅脱上衣"
         } else {
             undress::request_strip(actor0, StripLevel::Full, false);
             undress::request_strip(actor1, StripLevel::Full, true);
-            "Completely Nude"
+            "全裸"
         };
-        scene_toast("OUTFIT", toast_label, 2.5);
+        scene_toast("服装", toast_label, 2.5);
         tracing::info!("intimacy: outfit mode -> {toast_label} (level={next:?}, bikini_mode={bikini_mode})");
     }
 
@@ -2018,13 +2018,13 @@ fn tick_frame() {
         NUDGE_MODE.store(next, Ordering::Relaxed);
         let p_is_a1 = SESSION.lock().map(|s| s.player_is_actor1).unwrap_or(false);
         let lbl = match (next, p_is_a1) {
-            (2, _) => "Whole Scene (Both)",
-            (1, true) => "Player (Lucia)",
-            (0, true) => "Partner",
-            (1, false) => "Partner",
-            _ => "Player (Jason)",
+            (2, _) => "整个场景（双人）",
+            (1, true) => "玩家（卢西亚）",
+            (0, true) => "伴侣",
+            (1, false) => "伴侣",
+            _ => "玩家（杰森）",
         };
-        scene_toast("POSITION", &format!("Nudge target: {lbl}"), 2.0);
+        scene_toast("位置", &format!("微调目标：{lbl}"), 2.0);
         tracing::info!("intimacy: alignment nudge target -> {lbl} ({next})");
     };
     if pad.connected()
@@ -2037,7 +2037,7 @@ fn tick_frame() {
         let cur_mode = NUDGE_MODE.load(Ordering::Relaxed);
         if cur_mode == 2 {
             if apply_scene_nudge(Vec3::ZERO, 0.0, true, true) {
-                scene_toast("POSITION", "Scene position reset", 2.0);
+                scene_toast("位置", "场景位置已重置", 2.0);
             }
         } else {
             let target = cur_mode as usize;
@@ -2045,7 +2045,7 @@ fn tick_frame() {
             if let Some((ped, pos, wyaw)) = skeleton::actor_world_transform(target) {
                 undress::request_move_actor(ped, pos, wyaw);
             }
-            scene_toast("POSITION", "Actor position reset", 2.0);
+            scene_toast("位置", "角色位置已重置", 2.0);
         }
     } else if pad.connected() && mv_mod != 0 && pad.held(mv_mod) {
         let (lx, ly) = pad.left_stick();
@@ -2129,7 +2129,7 @@ fn tick_frame() {
                 .add(cam_fwd.scale(n.y))
                 .add(Vec3::new(0.0, 0.0, n.z));
             if apply_scene_nudge(dxyz, rot_step, reset, true) && reset {
-                scene_toast("POSITION", "Scene position reset", 2.0);
+                scene_toast("位置", "场景位置已重置", 2.0);
             }
         } else {
             let target = mode as usize;
@@ -2232,10 +2232,10 @@ fn register_switches() {
     use bbc_mods::switches::{Choice, Switch, register, register_choice};
 
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.enabled",
-        label: "Intimacy Framework",
-        help: "Enable paired animation framework (F7 after Mandy's sink, F8 replay near Mandy/NPC, [ ] stages, F6 camera, F10 exit).",
+        label: "亲密互动框架",
+        help: "启用双人互动框架（修水槽后 F7、附近 F8 快速开始、[ ] 切姿势、F6 切镜头、F10 退出）。",
         get: || ENABLED.load(Ordering::Relaxed),
         set: |on| {
             ENABLED.store(on, Ordering::Relaxed);
@@ -2248,62 +2248,62 @@ fn register_switches() {
         },
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.escort_dance",
-        label: "Pole Dance & Street Twerk (Lucia)",
-        help: "Let Lucia/Mandy/Vicki dance on real stripper poles ([Y/E]) and twerk anywhere on foot (T / LB+D-Pad Down).",
+        label: "钢管舞与街头电臀舞（卢西亚）",
+        help: "允许卢西亚/曼迪/维姬在钢管上热舞（[Y/E]），或在步行时随时跳电臀舞（T / LB+方向下）。",
         get: escort::enabled,
         set: escort::set_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.escort_solicit",
-        label: "Street Escort Solicitation",
-        help: "When Lucia twerks outdoors by a road, a passing male NPC driver can pull up, negotiate a rate, drive to a secluded spot, engage in car sex, and pay real Wallet cash.",
+        label: "街头伴游揽客",
+        help: "卢西亚在户外路边跳电臀舞时，路过的男司机会停车询价、开到偏僻处车震并支付现金。",
         get: escort::solicit_enabled,
         set: escort::set_solicit_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.strip_club_job",
-        label: "Strip Club Job (The Jack of Hearts)",
-        help: "Let Lucia/Mandy/Vicki clock in at The Jack of Hearts, perform stage pole shifts for live patron crowd tips, invite customers to native VIP lap dances, and offer VISF VIP happy endings for real Wallet cash.",
+        label: "脱衣舞俱乐部打工（红心杰克）",
+        help: "允许卢西亚/曼迪/维姬在红心杰克打卡上班，登台跳钢管舞赚小费、邀客人包厢膝上舞与 VIP 服务。",
         get: strip_club::enabled,
         set: strip_club::set_enabled,
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.lucia_fappages_mode",
-        label: "Lucia Fappages Mode",
-        help: "Choose whether Lucia's Fappages app lists her as an escort/dancer taking paying apartment incall clients (earn cash + 3D tips) or hires male escorts (pay cash).",
+        label: "卢西亚 Fappages 模式",
+        help: "选择卢西亚在 Fappages 上是接单招待付费男客（赚取现金与 3D 小费），还是付费预约男伴游。",
         values: || vec![
-            "Take Paying Clients (Earn Cash)".to_owned(),
-            "Hire Male Escorts (Pay Cash)".to_owned(),
+            "接单招待付费客人（赚现金）".to_owned(),
+            "预约男伴游（付现金）".to_owned(),
         ],
         get: fappages::lucia_fappages_mode_choice,
         set: fappages::set_lucia_fappages_mode_choice,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.mandy_sink",
-        label: "Mandy Sink Mission Hook",
-        help: "Offer to stay with Mandy after fixing her sink (COM_KBOS_NEIGHB) instead of Jason rejecting her.",
+        label: "曼迪修水槽任务剧情",
+        help: "修好曼迪家水槽后（COM_KBOS_NEIGHB）弹出留宿选项，替代杰森原本的拒绝剧情。",
         get: mandy_sink::trigger_enabled,
         set: mandy_sink::set_trigger_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.mandy_bootycall",
-        label: "Mandy Phone Contact (Bootycall)",
-        help: "Add Mandy to Jason's native Contacts & WhatUp! apps after Pipework (COM_KBOS_NEIGHB) so you can text her anytime in free-roam.",
+        label: "曼迪手机联系人（随时约会）",
+        help: "完成修水槽任务后将曼迪加入杰森的通讯录和 WhatUp!，自由模式下可随时发短信邀约。",
         get: phone::enabled,
         set: phone::set_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.free_scene_movement",
-        label: "Free Scene Movement",
-        help: "Allow whole-scene movement through walls, furniture and floors. Use Reset Position to return. Off by default.",
+        label: "自由场景移动（穿墙）",
+        help: "允许整体移动场景穿过墙壁、家具和地板。使用“重置位置”可复原。默认关闭。",
         get: || FREE_SCENE_MOVEMENT.load(Ordering::Relaxed),
         set: |on| {
             if FREE_SCENE_MOVEMENT.swap(on, Ordering::AcqRel) && !on && SCENE_ACTIVE.load(Ordering::Acquire) {
@@ -2312,128 +2312,128 @@ fn register_switches() {
         },
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.partner_prompts",
-        label: "Jason & Lucia Prompts",
-        help: "Show Spend Time, furniture, wall and car prompts between Jason and Lucia. Turning this off keeps Send Home, manual shortcuts and other contacts available.",
+        label: "杰森与卢西亚互动提示",
+        help: "显示杰森与卢西亚之间的共度时光、家具、墙壁和车辆互动提示。关闭后仍保留送回家和手动快捷键。",
         get: bootycall::partner_prompts_enabled,
         set: bootycall::set_partner_prompts_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.safehouse_interactions",
-        label: "Apartment Furniture Prompts",
-        help: "Show contextual intimacy prompts on apartment & safehouse beds, couches, chairs, tables, counters, and walls (turn OFF to keep only Spend Time, cars/outdoors, and native bed/couch/TV prompts).",
+        label: "安全屋家具互动提示",
+        help: "在公寓和安全屋的床、沙发、椅子、桌子、吧台与墙壁显示互动提示（关闭则保留原版家具提示）。",
         get: bootycall::safehouse_interactions_enabled,
         set: bootycall::set_safehouse_interactions_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.auto_undress",
-        label: "Auto Undress Actors",
-        help: "Automatically strip clothing layers defined by each stage, add Mandy's nude body pieces, and restore original outfits on exit.",
+        label: "自动脱衣",
+        help: "按动作阶段自动脱去对应衣物、切换裸体模型，并在场景结束后自动恢复原服装。",
         get: || AUTO_UNDRESS.load(Ordering::Relaxed),
         set: |on| AUTO_UNDRESS.store(on, Ordering::Relaxed),
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.erect_pose",
-        label: "Male Genital Rig Posing",
-        help: "Pose Jason's embedded MH_C_PenisBase..Tip bones upright during active scenes (Numpad 1/3 adjusts angle live).",
+        label: "男性生理骨骼姿态",
+        help: "场景中自动调整杰森相关骨骼姿态（小键盘 1/3 可实时微调角度）。",
         get: skeleton::erect_enabled,
         set: skeleton::set_erect_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.breast_physics",
-        label: "Breast Jiggle Physics",
-        help: "Real-time 3D spring-damper physics on female SEC_L/R_Full_Breast and SEC_L/R_Mid_Breast bones.",
+        label: "胸部物理晃动",
+        help: "为女性角色胸部骨骼启用实时 3D 弹簧阻尼物理效果。",
         get: skeleton::breast_physics_enabled,
         set: skeleton::set_breast_physics_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.butt_physics",
-        label: "Booty Jiggle Physics",
-        help: "Real-time 3D spring-damper physics on female MH_L_Butt, MH_R_Butt, and BM_pelvisRear bones.",
+        label: "臀部物理晃动",
+        help: "为女性角色臀部与骨盆后侧骨骼启用实时 3D 弹簧阻尼物理效果。",
         get: skeleton::butt_physics_enabled,
         set: skeleton::set_butt_physics_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.auto_size_align",
-        label: "Auto Size & Clip Alignment",
-        help: "Live VICBBE/OBody-aware torso/limb clearance, vaginal/oral shaft aiming, and anti-protrusion depth guard.",
+        label: "自动体型对齐与防穿模",
+        help: "根据 VICBBE/OBody 体型实时调整躯干四肢间距、瞄准贴合与防穿透深度限制。",
         get: skeleton::auto_size_align_enabled,
         set: skeleton::set_auto_size_align_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.scene_camera",
-        label: "Scene Orbit & POV Camera",
-        help: "Allow F6 / L1+R1 / LB+RB to cycle Free Orbit, Jason POV, Mandy POV, and Close-Up camera angles during scenes.",
+        label: "场景自由环绕与第一人称镜头",
+        help: "允许使用 F6 / L1+R1 / LB+RB 在自由环绕、双方第一人称和电影特写镜头间切换。",
         get: camera::enabled,
         set: camera::set_enabled,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.scene_toasts",
-        label: "Scene Status Notifications",
-        help: "Show on-screen popups when starting a scene or switching stage, camera/POV, speed, or outfit (turn OFF for a clean HUD).",
+        label: "场景状态提示弹窗",
+        help: "开始场景或切换姿势、镜头、速度、服装时显示屏幕提示（关闭可保持清爽画面）。",
         get: || SCENE_TOASTS.load(Ordering::Relaxed),
         set: |on| SCENE_TOASTS.store(on, Ordering::Relaxed),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.vocal_intensity",
-        label: "Vocal Intensity",
-        help: "Soft keeps the original voices. Normal adds occasional screams and grunts as scenes heat up. Wild adds them early and more often.",
+        label: "场景语音强度",
+        help: "轻柔仅保留原版呻吟；标准随热度增加激昂语音；狂野更早且更频繁触发。",
         values: || audio::VocalIntensity::labels().iter().map(|&s| s.to_owned()).collect(),
         get: audio::vocal_intensity_idx,
         set: audio::set_vocal_intensity_idx,
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.flirt",
-        label: "Club & Street Flirting (Jason)",
-        help: "Show native Flirt prompts on women in Vice City clubs & on the streets — smooth or bold lines with real rejection odds; take her home if she's into you!",
+        label: "夜店与街头搭讪（杰森）",
+        help: "靠近罪恶城夜店或街头女性时显示搭讪提示；温和或大胆表白均有真实拒绝对话，成功可带回家！",
         get: || flirt::is_enabled(),
         set: |on| flirt::set_enabled(on),
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.strangers",
-        label: "Strangers (Jason's Phone)",
-        help: "Save contacts after Jason flirts. Takes one portrait from the game window only. Stored on this PC. Turn off to hide the app and stop saving.",
+        label: "陌生人通讯录（杰森手机）",
+        help: "搭讪成功后保存对方到手机并从游戏窗口截取头像，仅存于本机。关闭将隐藏应用并停止保存。",
         get: strangers::enabled,
         set: strangers::set_enabled,
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.flirt_difficulty",
-        label: "Flirt Rejection Chance",
-        help: "Adjust how often club & street women reject Jason's flirting (Pester dating app matches NEVER reject).",
+        label: "搭讪拒绝概率",
+        help: "调整夜店与街头女性拒绝杰森搭讪的概率（Pester 交友软件匹配对象永不拒绝）。",
         values: || flirt::FlirtDifficulty::labels().iter().map(|&s| s.to_owned()).collect(),
         get: || flirt::difficulty_idx(),
         set: |i| flirt::set_difficulty_idx(i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.rumble_level",
-        label: "Controller Rumble",
-        help: "Vibration strength (Off / Low / Medium / High) for thrust impacts, scene start, stage switches, and Flirt accepts across DualSense, Xbox, and Bluetooth controllers.",
+        label: "手柄震动强度",
+        help: "调整动作节奏、开始场景、切换姿势与搭讪成功时的手柄震动强度（支持 DualSense/Xbox/蓝牙）。",
         values: || RUMBLE_NAMES.iter().map(|&s| s.to_owned()).collect(),
         get: || RUMBLE_CHOICE.load(Ordering::Acquire),
         set: |i| RUMBLE_CHOICE.store(i.min(RUMBLE_NAMES.len() - 1), Ordering::Release),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.dismiss_all_followers",
-        label: "Dismiss All Followers",
-        help: "Immediately dismiss your active companion and remove ALL NPC followers from the player's group.",
+        label: "解散全部随行 NPC",
+        help: "立即送走当前伴侣，并解散玩家队伍中的所有 NPC 随行人员。",
         values: || vec![
-            "Ready (Step Right to Dismiss)".to_owned(),
-            "Dismissing All Followers...".to_owned(),
+            "就绪（按右键执行解散）".to_owned(),
+            "正在解散全部随行 NPC...".to_owned(),
         ],
         get: || usize::from(bootycall::is_dismiss_all_pending()),
         set: |i| {
@@ -2446,10 +2446,10 @@ fn register_switches() {
         },
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.ds_haptics",
-        label: "DualSense HD Haptics",
-        help: "Strength of 48 kHz DualSense USB voice-coil haptic feedback synced to scene rhythm and stage transitions.",
+        label: "DualSense 高清触觉反馈",
+        help: "调整 48 kHz DualSense USB 音圈触觉反馈强度，随场景节奏与阶段切换同步震动。",
         values: || HAPTICS_NAMES.iter().map(|&s| s.to_owned()).collect(),
         get: || DS_HAPTICS_CHOICE.load(Ordering::Acquire),
         set: |i| {
@@ -2458,10 +2458,10 @@ fn register_switches() {
         },
     });
     register(Switch {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.ds_triggers",
-        label: "DualSense Adaptive Triggers",
-        help: "Drives L2/R2 adaptive trigger feedback during active Intimacy scenes on PlayStation DualSense controllers.",
+        label: "DualSense 自适应扳机",
+        help: "在 PlayStation DualSense 手柄上为亲密场景驱动 L2/R2 自适应扳机阻力反馈。",
         get: || DS_TRIGGERS_ON.load(Ordering::Acquire),
         set: |on| {
             DS_TRIGGERS_ON.store(on, Ordering::Release);
@@ -2471,16 +2471,16 @@ fn register_switches() {
         },
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pack",
-        label: "Animation Pack",
-        help: "Choose which drop-in animation pack from mods/intimacy/packs/ plays when a scene starts.",
+        label: "默认动作包",
+        help: "选择开始场景时默认播放 mods/intimacy/packs/ 中的哪个动作包。",
         values: || {
-            let Ok(g) = packs().lock() else { return vec!["default".into()] };
+            let Ok(g) = packs().lock() else { return vec!["默认".into()] };
             if g.is_empty() {
-                return vec!["MISSING! Extract mods/intimacy/packs/".into()];
+                return vec!["缺失！请解压 mods/intimacy/packs/".into()];
             }
-            g.iter().map(|p| format!("{} ({} stages)", p.name, p.stages.len())).collect()
+            g.iter().map(|p| format!("{}（{} 个姿势）", p.name, p.stages.len())).collect()
         },
         get: || SELECTED_PACK.load(Ordering::Relaxed),
         set: |i| {
@@ -2489,19 +2489,19 @@ fn register_switches() {
         },
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.device_view",
-        label: "Show Keybinds",
-        help: "Shows only keyboard & mouse binds or only controller binds. Does not change presets or intimacy-keys.ini.",
-        values: || vec!["Keyboard & Mouse".to_owned(), "Controller".to_owned()],
+        label: "按键显示切换",
+        help: "仅切换显示键鼠绑定或手柄绑定，不会更改预设或 intimacy-keys.ini。",
+        values: || vec!["键盘与鼠标".to_owned(), "手柄".to_owned()],
         get: device_view_get,
         set: device_view_set,
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_preset",
-        label: "KB+M Preset",
-        help: "Switch all VISF keyboard & mouse binds at once (Default Full KB, TKL/60% without Numpad, VODKA-Safe without F7/F10, or Custom in intimacy-keys.ini / BBC Mod Manager).",
+        label: "键鼠按键预设",
+        help: "一键切换全部键鼠按键方案（全尺寸键盘、无小键盘 TKL、VODKA 安全预设或自定义）。",
         values: || vec![
             keybinds::Preset::Default.label().to_owned(),
             keybinds::Preset::Tkl.label().to_owned(),
@@ -2513,14 +2513,14 @@ fn register_switches() {
         set: |i| keybinds::apply_preset(keybinds::Preset::from_choice_idx(i)),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.controller_swap",
-        label: "Controller Preset",
-        help: "Switch all VISF controller binds at once (Standard L1/LB Actions & R1/RB Move, Swapped R1/RB Actions & L1/LB Move, or Custom in BBC Mod Manager). Supports Xbox and PlayStation DualSense.",
+        label: "手柄按键预设",
+        help: "一键切换手柄按键方案（标准 L1/LB 动作与 R1/RB 移动、互换方案或自定义）。支持 Xbox 与 DualSense。",
         values: || vec![
-            "Standard (L1/LB Actions / R1/RB Move)".to_owned(),
-            "Swapped (R1/RB Actions / L1/LB Move)".to_owned(),
-            "Custom (intimacy-keys.ini)".to_owned(),
+            "标准（L1/LB 动作 / R1/RB 移动）".to_owned(),
+            "互换（R1/RB 动作 / L1/LB 移动）".to_owned(),
+            "自定义（intimacy-keys.ini）".to_owned(),
         ],
         get: || match keybinds::current().detect_pad_preset() {
             "standard" => 0,
@@ -2534,280 +2534,280 @@ fn register_switches() {
         },
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_spend_time",
-        label: "Pad: Spend Time (Partner)",
-        help: "Optional custom controller combo for 'Spend Time With Mandy / Escort' at a safehouse.",
+        label: "手柄：共度时光（伴侣）",
+        help: "在安全屋与曼迪/伴侣共度时光的可选自定义手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::SpendTime),
         get: || keybinds::pad_choice_get(keybinds::PadAction::SpendTime),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::SpendTime, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_send_home",
-        label: "Pad: Dismiss Partner",
-        help: "Optional custom controller combo to Send Mandy / Escort Home anytime during a hangout.",
+        label: "手柄：送伴侣回家",
+        help: "约会期间随时送曼迪/伴侣回家的可选自定义手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::SendHome),
         get: || keybinds::pad_choice_get(keybinds::PadAction::SendHome),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::SendHome, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_quick_start",
-        label: "Pad: Quick Start",
-        help: "Controller combo to quick-start or replay a scene near Mandy or an escort (saved in intimacy-keys.ini).",
+        label: "手柄：快速开始",
+        help: "在曼迪或伴侣附近快速开始/重播场景的手柄组合键（保存至 intimacy-keys.ini）。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::QuickStart),
         get: || keybinds::pad_choice_get(keybinds::PadAction::QuickStart),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::QuickStart, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_end_scene",
-        label: "Pad: End Scene",
-        help: "Controller combo to end an active scene and restore outfits & camera.",
+        label: "手柄：结束场景",
+        help: "结束当前场景并恢复服装与镜头的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::EndScene),
         get: || keybinds::pad_choice_get(keybinds::PadAction::EndScene),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::EndScene, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_open_modal",
-        label: "Pad: Choice Dialog",
-        help: "Optional controller combo to open the native Choice Dialog.",
+        label: "手柄：互动菜单",
+        help: "打开原生互动选择弹窗的可选手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::OpenModal),
         get: || keybinds::pad_choice_get(keybinds::PadAction::OpenModal),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::OpenModal, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_next_stage",
-        label: "Pad: Next Stage",
-        help: "Controller combo to advance to the next animation stage.",
+        label: "手柄：下一个姿势",
+        help: "切换到下一个动作阶段的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::NextStage),
         get: || keybinds::pad_choice_get(keybinds::PadAction::NextStage),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::NextStage, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_prev_stage",
-        label: "Pad: Previous Stage",
-        help: "Controller combo to go back to the previous animation stage.",
+        label: "手柄：上一个姿势",
+        help: "切换回上一个动作阶段的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::PrevStage),
         get: || keybinds::pad_choice_get(keybinds::PadAction::PrevStage),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::PrevStage, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_speed_up",
-        label: "Pad: Speed Up",
-        help: "Controller combo to increase scene playback speed.",
+        label: "手柄：加快速度",
+        help: "提高场景动画播放速度的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::SpeedUp),
         get: || keybinds::pad_choice_get(keybinds::PadAction::SpeedUp),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::SpeedUp, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_speed_down",
-        label: "Pad: Speed Down",
-        help: "Controller combo to decrease scene playback speed.",
+        label: "手柄：减慢速度",
+        help: "降低场景动画播放速度的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::SpeedDown),
         get: || keybinds::pad_choice_get(keybinds::PadAction::SpeedDown),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::SpeedDown, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_cycle_camera",
-        label: "Pad: Cycle Camera",
-        help: "Controller combo to cycle Orbit / POV / Close-Up camera angles.",
+        label: "手柄：切换镜头",
+        help: "在自由环绕 / 第一人称 / 电影特写镜头之间循环切换的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::CycleCamera),
         get: || keybinds::pad_choice_get(keybinds::PadAction::CycleCamera),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::CycleCamera, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_cycle_outfit",
-        label: "Pad: Cycle Outfit",
-        help: "Controller combo to cycle Bikini / Top Off / Full Nude / Original Outfits.",
+        label: "手柄：切换服装",
+        help: "在比基尼 / 仅脱上衣 / 全裸 / 原服装之间循环切换的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::CycleOutfit),
         get: || keybinds::pad_choice_get(keybinds::PadAction::CycleOutfit),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::CycleOutfit, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_next_pack",
-        label: "Pad: Next Pack",
-        help: "Controller combo to jump to the next animation pack mid-scene.",
+        label: "手柄：下一个动作包",
+        help: "场景中直接跳转到下一个动作包的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::NextPack),
         get: || keybinds::pad_choice_get(keybinds::PadAction::NextPack),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::NextPack, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_prev_pack",
-        label: "Pad: Previous Pack",
-        help: "Controller combo to jump to the previous animation pack mid-scene.",
+        label: "手柄：上一个动作包",
+        help: "场景中直接跳转到上一个动作包的手柄组合键。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::PrevPack),
         get: || keybinds::pad_choice_get(keybinds::PadAction::PrevPack),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::PrevPack, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.pad_move_mod",
-        label: "Pad: Move Scene (Hold)",
-        help: "Controller button held with sticks/D-pad to move, lift, and rotate the whole scene.",
+        label: "手柄：移动场景（按住）",
+        help: "按住此键并配合摇杆/方向键，可平移、升降和旋转整个场景。",
         values: || keybinds::pad_choice_values(keybinds::PadAction::MoveMod),
         get: || keybinds::pad_choice_get(keybinds::PadAction::MoveMod),
         set: |i| keybinds::pad_choice_set(keybinds::PadAction::MoveMod, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_spend_time",
-        label: "KB+M: Spend Time (Partner)",
-        help: "Native keycap KB+M bind (e.g. Game Prompt F, E, Ctrl+E, Q+E) for 'Spend Time With Mandy / Escort' at a safehouse.",
+        label: "键鼠：共度时光（伴侣）",
+        help: "在安全屋与曼迪/伴侣共度时光的键鼠按键（如默认提示键 F、E、Ctrl+E 等）。",
         values: || keybinds::choice_values(keybinds::Action::SpendTime),
         get: || keybinds::choice_get(keybinds::Action::SpendTime),
         set: |i| keybinds::choice_set(keybinds::Action::SpendTime, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_send_home",
-        label: "KB+M: Dismiss Partner",
-        help: "Native keycap KB+M bind (e.g. Game Prompt Space, Ctrl+R, Shift+R, Q+R) to Send Mandy / Escort Home.",
+        label: "键鼠：送伴侣回家",
+        help: "送曼迪/伴侣回家的键鼠按键（如默认提示键、Ctrl+R、Shift+R 等）。",
         values: || keybinds::choice_values(keybinds::Action::SendHome),
         get: || keybinds::choice_get(keybinds::Action::SendHome),
         set: |i| keybinds::choice_set(keybinds::Action::SendHome, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_quick_start",
-        label: "KB+M: Quick Start",
-        help: "KB+M key, combo, or mouse button to quick-start or replay a scene near Mandy or an escort (saved in intimacy-keys.ini).",
+        label: "键鼠：快速开始",
+        help: "在曼迪或伴侣附近快速开始/重播场景的按键或鼠标键（保存至 intimacy-keys.ini）。",
         values: || keybinds::choice_values(keybinds::Action::QuickStart),
         get: || keybinds::choice_get(keybinds::Action::QuickStart),
         set: |i| keybinds::choice_set(keybinds::Action::QuickStart, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_end_scene",
-        label: "KB+M: End Scene",
-        help: "KB+M key, combo, or mouse button to end an active scene and restore outfits & camera.",
+        label: "键鼠：结束场景",
+        help: "结束当前场景并恢复服装与镜头的按键或鼠标键。",
         values: || keybinds::choice_values(keybinds::Action::EndScene),
         get: || keybinds::choice_get(keybinds::Action::EndScene),
         set: |i| keybinds::choice_set(keybinds::Action::EndScene, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_open_modal",
-        label: "KB+M: Choice Dialog",
-        help: "KB+M key or combo to open the native Choice Dialog (saved in intimacy-keys.ini).",
+        label: "键鼠：互动菜单",
+        help: "打开原生互动选择弹窗的按键或组合键（保存至 intimacy-keys.ini）。",
         values: || keybinds::choice_values(keybinds::Action::OpenModal),
         get: || keybinds::choice_get(keybinds::Action::OpenModal),
         set: |i| keybinds::choice_set(keybinds::Action::OpenModal, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_next_stage",
-        label: "KB+M: Next Stage",
-        help: "KB+M key, combo, mouse button, or scroll wheel to advance to the next animation stage.",
+        label: "键鼠：下一个姿势",
+        help: "切换到下一个动作阶段的按键、组合键、鼠标键或滚轮。",
         values: || keybinds::choice_values(keybinds::Action::NextStage),
         get: || keybinds::choice_get(keybinds::Action::NextStage),
         set: |i| keybinds::choice_set(keybinds::Action::NextStage, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_prev_stage",
-        label: "KB+M: Previous Stage",
-        help: "KB+M key, combo, mouse button, or scroll wheel to go back to the previous animation stage.",
+        label: "键鼠：上一个姿势",
+        help: "切换回上一个动作阶段的按键、组合键、鼠标键或滚轮。",
         values: || keybinds::choice_values(keybinds::Action::PrevStage),
         get: || keybinds::choice_get(keybinds::Action::PrevStage),
         set: |i| keybinds::choice_set(keybinds::Action::PrevStage, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_speed_up",
-        label: "KB+M: Speed Up",
-        help: "KB+M key, combo, or scroll wheel to increase scene playback speed.",
+        label: "键鼠：加快速度",
+        help: "提高场景动画播放速度的按键、组合键或滚轮。",
         values: || keybinds::choice_values(keybinds::Action::SpeedUp),
         get: || keybinds::choice_get(keybinds::Action::SpeedUp),
         set: |i| keybinds::choice_set(keybinds::Action::SpeedUp, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_speed_down",
-        label: "KB+M: Speed Down",
-        help: "KB+M key, combo, or scroll wheel to decrease scene playback speed.",
+        label: "键鼠：减慢速度",
+        help: "降低场景动画播放速度的按键、组合键或滚轮。",
         values: || keybinds::choice_values(keybinds::Action::SpeedDown),
         get: || keybinds::choice_get(keybinds::Action::SpeedDown),
         set: |i| keybinds::choice_set(keybinds::Action::SpeedDown, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_cycle_camera",
-        label: "KB+M: Cycle Camera",
-        help: "KB+M key, combo, or mouse button to cycle Orbit / POV / Close-Up camera angles.",
+        label: "键鼠：切换镜头",
+        help: "在自由环绕 / 第一人称 / 电影特写镜头间循环切换的按键或鼠标键。",
         values: || keybinds::choice_values(keybinds::Action::CycleCamera),
         get: || keybinds::choice_get(keybinds::Action::CycleCamera),
         set: |i| keybinds::choice_set(keybinds::Action::CycleCamera, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_cycle_outfit",
-        label: "KB+M: Cycle Outfit",
-        help: "KB+M key, combo, or mouse button to cycle Bikini / Top Off / Full Nude / Original Outfits.",
+        label: "键鼠：切换服装",
+        help: "在比基尼 / 仅脱上衣 / 全裸 / 原服装间循环切换的按键或鼠标键。",
         values: || keybinds::choice_values(keybinds::Action::CycleOutfit),
         get: || keybinds::choice_get(keybinds::Action::CycleOutfit),
         set: |i| keybinds::choice_set(keybinds::Action::CycleOutfit, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_next_pack",
-        label: "KB+M: Next Pack",
-        help: "KB+M key, combo, or mouse button to jump to the next animation pack mid-scene.",
+        label: "键鼠：下一个动作包",
+        help: "场景中直接跳转到下一个动作包的按键或鼠标键。",
         values: || keybinds::choice_values(keybinds::Action::NextPack),
         get: || keybinds::choice_get(keybinds::Action::NextPack),
         set: |i| keybinds::choice_set(keybinds::Action::NextPack, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_prev_pack",
-        label: "KB+M: Previous Pack",
-        help: "KB+M key, combo, or mouse button to jump to the previous animation pack mid-scene.",
+        label: "键鼠：上一个动作包",
+        help: "场景中直接跳转到上一个动作包的按键或鼠标键。",
         values: || keybinds::choice_values(keybinds::Action::PrevPack),
         get: || keybinds::choice_get(keybinds::Action::PrevPack),
         set: |i| keybinds::choice_set(keybinds::Action::PrevPack, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_move_mod",
-        label: "KB+M: Move Scene (Hold)",
-        help: "Optional KB+M modifier (Alt, Ctrl, Shift, RMB, Mouse4/5) held with WASD / E / Q + mouse drag to move, lift, and rotate the whole scene.",
+        label: "键鼠：移动场景（按住）",
+        help: "按住此修饰键配合 WASD / E / Q 与鼠标拖动，可平移、升降和旋转整个场景。",
         values: || keybinds::choice_values(keybinds::Action::MoveMod),
         get: || keybinds::choice_get(keybinds::Action::MoveMod),
         set: |i| keybinds::choice_set(keybinds::Action::MoveMod, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_nudge_reset",
-        label: "KB+M: Reset Position",
-        help: "KB+M key, combo, or mouse button to reset scene & actor alignment offsets.",
+        label: "键鼠：重置位置",
+        help: "重置场景与角色位置微调偏移的按键或鼠标键。",
         values: || keybinds::choice_values(keybinds::Action::NudgeReset),
         get: || keybinds::choice_get(keybinds::Action::NudgeReset),
         set: |i| keybinds::choice_set(keybinds::Action::NudgeReset, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_erect_up",
-        label: "KB+M: Erection Up",
-        help: "KB+M key or combo to angle male genital pose upward during active scenes.",
+        label: "键鼠：角度上调",
+        help: "场景中向上微调男性生理骨骼角度的按键或组合键。",
         values: || keybinds::choice_values(keybinds::Action::ErectUp),
         get: || keybinds::choice_get(keybinds::Action::ErectUp),
         set: |i| keybinds::choice_set(keybinds::Action::ErectUp, i),
     });
     register_choice(Choice {
-        group: "Intimacy",
+        group: "亲密互动",
         key: "intimacy.key_erect_down",
-        label: "KB+M: Erection Down",
-        help: "KB+M key or combo to angle male genital pose downward during active scenes.",
+        label: "键鼠：角度下调",
+        help: "场景中向下微调男性生理骨骼角度的按键或组合键。",
         values: || keybinds::choice_values(keybinds::Action::ErectDown),
         get: || keybinds::choice_get(keybinds::Action::ErectDown),
         set: |i| keybinds::choice_set(keybinds::Action::ErectDown, i),

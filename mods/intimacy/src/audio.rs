@@ -230,7 +230,7 @@ pub enum VocalIntensity {
 
 impl VocalIntensity {
     pub const fn labels() -> [&'static str; 3] {
-        ["Soft (moans only)", "Normal (screams build up)", "Wild (frequent screams)"]
+        ["轻柔（仅喘息呻吟）", "标准（随热度渐强）", "狂野（高频激情尖叫）"]
     }
     pub const fn from_idx(i: usize) -> Self {
         match i {
@@ -361,11 +361,29 @@ impl VocalMood {
             return Self::Oral;
         }
         let s = format!("{} {}", stage_id.to_ascii_lowercase(), stage_label.to_ascii_lowercase());
-        if s.contains("oral") || s.contains("blowjob") {
+        if s.contains("oral")
+            || s.contains("blowjob")
+            || s.contains("口交")
+            || s.contains("深喉")
+            || s.contains("舔")
+        {
             Self::Oral
-        } else if s.contains("kiss") || s.contains("foreplay") {
+        } else if s.contains("kiss")
+            || s.contains("foreplay")
+            || s.contains("接吻")
+            || s.contains("前戏")
+            || s.contains("拥吻")
+        {
             Self::ForeplayKiss
-        } else if s.contains("fast") || s.contains("press") || s.contains("cowgirl") {
+        } else if s.contains("fast")
+            || s.contains("press")
+            || s.contains("cowgirl")
+            || s.contains("_cg")
+            || s.contains("快速")
+            || s.contains("女上位")
+            || s.contains("种付")
+            || s.contains("压制")
+        {
             Self::FastSex
         } else {
             Self::SlowSex

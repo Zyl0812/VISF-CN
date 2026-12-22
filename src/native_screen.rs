@@ -101,7 +101,7 @@ pub(crate) fn text_for(hash: u32) -> Option<*const c_char> {
 
 fn static_text(hash: u32) -> Option<*const c_char> {
     match hash & !HASH_GEN_BIT {
-        HASH_TITLE_MODS => Some(c"MOD SETTINGS".as_ptr()),
+        HASH_TITLE_MODS => Some(c"模组设置".as_ptr()),
         _ => None,
     }
 }
@@ -200,7 +200,7 @@ fn push_switch_row(
     screen.rows.push(Row {
         source: Source::Mod(t.key),
         on_index: 1,
-        values: vec!["Off".to_owned(), "On".to_owned()],
+        values: vec!["关".to_owned(), "开".to_owned()],
         current: usize::from(on),
         switch: true,
         enabled: true,
@@ -240,7 +240,7 @@ fn build(kind: u32) -> Screen {
                     push_choice_row(&mut next, c, &mut pad_rows, &mut screen);
                 }
                 if !pad_rows.is_empty() {
-                    let title_slot = alloc_slot(&mut next, "CONTROLLER KEYBINDS");
+                    let title_slot = alloc_slot(&mut next, "手柄按键设置");
                     sections.push(ScreenSection { title_slot, rows: pad_rows });
                 }
 
@@ -249,7 +249,7 @@ fn build(kind: u32) -> Screen {
                     push_choice_row(&mut next, c, &mut kbm_rows, &mut screen);
                 }
                 if !kbm_rows.is_empty() {
-                    let title_slot = alloc_slot(&mut next, "KEYBOARD & MOUSE KEYBINDS");
+                    let title_slot = alloc_slot(&mut next, "键鼠按键设置");
                     sections.push(ScreenSection { title_slot, rows: kbm_rows });
                 }
 

@@ -944,7 +944,7 @@ unsafe extern "system" fn hook_text_lookup(ctx: *mut c_void, hash: u32, flag: u3
         return t.as_ptr();
     }
     if hash == HASH_MODS {
-        return c"Mod Settings".as_ptr();
+        return c"模组设置".as_ptr();
     }
     if let Some(text) = crate::native_screen::text_for(hash) {
         return text;

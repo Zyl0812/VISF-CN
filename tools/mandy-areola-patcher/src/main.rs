@@ -125,9 +125,9 @@ fn run_gui() -> i32 {
     let picked = match auto_detect_game_dir() {
         Some(p) => {
             let ans = rfd::MessageDialog::new()
-                .set_title("BBC Mods — Mandy Skin/Areola Patcher")
+                .set_title("VISF — 曼迪贴图补丁工具")
                 .set_description(&format!(
-                    "Detected the Xbox title folder:\n{}\n\nUse this folder? (Click No to pick a different folder.)",
+                    "检测到游戏目录：\n{}\n\n是否使用此目录？（点击“否”可手动选择其他目录）",
                     p.display()
                 ))
                 .set_buttons(rfd::MessageButtons::YesNoCancel)
@@ -135,7 +135,7 @@ fn run_gui() -> i32 {
             match ans {
                 rfd::MessageDialogResult::Yes => p,
                 rfd::MessageDialogResult::No => match rfd::FileDialog::new()
-                    .set_title("Select your the Xbox title game folder (containing data\\ttdb\\peds\\ttdb_peds_1_3.ttpf)")
+                    .set_title("请选择游戏目录（包含 data\\ttdb\\peds\\ttdb_peds_1_3.ttpf）")
                     .pick_folder()
                 {
                     Some(d) => d,
@@ -145,7 +145,7 @@ fn run_gui() -> i32 {
             }
         }
         None => match rfd::FileDialog::new()
-            .set_title("Select your the Xbox title game folder (containing data\\ttdb\\peds\\ttdb_peds_1_3.ttpf)")
+            .set_title("请选择游戏目录（包含 data\\ttdb\\peds\\ttdb_peds_1_3.ttpf）")
             .pick_folder()
         {
             Some(d) => d,
@@ -157,9 +157,9 @@ fn run_gui() -> i32 {
     match info.state {
         PatchState::Stock => {
             let ok = rfd::MessageDialog::new()
-                .set_title("Apply Mandy Skin/Areola Patch?")
+                .set_title("应用曼迪贴图补丁？")
                 .set_description(&format!(
-                    "Found stock game texture:\n{}\n\nThis will:\n• Back up your original file to ttdb_peds_1_3.ttpf.bbc-orig\n• Patch ONLY Mandy's chest diffuse texture (#988) with tone-matched rosy-tan areolas\n• Leave Lucia, Vicki, and all other textures untouched\n\nMake sure the Xbox title is closed. Continue?",
+                    "已找到原版贴图文件：\n{}\n\n本操作将会：\n• 备份原文件至 ttdb_peds_1_3.ttpf.bbc-orig\n• 仅修补曼迪的胸部漫反射贴图 (#988)\n• 保持卢西亚、维姬及其他所有贴图不变\n\n请确保游戏已关闭。是否继续？",
                     info.ttpf_path.display()
                 ))
                 .set_buttons(rfd::MessageButtons::YesNo)
@@ -172,9 +172,9 @@ fn run_gui() -> i32 {
             match apply_patch_in_place(&picked, |m| println!("  {m}")) {
                 Ok(rep) => {
                     rfd::MessageDialog::new()
-                        .set_title("Mandy Areola Patch Complete")
+                        .set_title("曼迪贴图补丁安装完成")
                         .set_description(&format!(
-                            "Successfully patched in {:.1}s!\n\nFile: {}\nChanged blocks: {} (mip0) / {} (mip1)\nOriginal backup saved as ttdb_peds_1_3.ttpf.bbc-orig.\n\nLaunch the Xbox title normally — Mandy's areolas will now appear in-game.",
+                            "补丁应用成功，耗时 {:.1} 秒！\n\n文件：{}\n修改区块：{} (mip0) / {} (mip1)\n原文件备份已保存为 ttdb_peds_1_3.ttpf.bbc-orig。\n\n正常启动游戏即可生效。",
                             t0.elapsed().as_secs_f64(),
                             info.ttpf_path.display(),
                             rep.mip0_blocks_changed,
@@ -187,7 +187,7 @@ fn run_gui() -> i32 {
                 Err(e) => {
                     rfd::MessageDialog::new()
                         .set_level(rfd::MessageLevel::Error)
-                        .set_title("Patch Failed")
+                        .set_title("补丁应用失败")
                         .set_description(&e)
                         .set_buttons(rfd::MessageButtons::Ok)
                         .show();
@@ -198,9 +198,9 @@ fn run_gui() -> i32 {
         PatchState::Patched => {
             if info.backup_exists {
                 let ans = rfd::MessageDialog::new()
-                    .set_title("Already Patched")
+                    .set_title("已安装补丁")
                     .set_description(&format!(
-                        "Mandy's skin/areola patch is ALREADY installed at:\n{}\n\nDo you want to RESTORE the original stock texture from backup?",
+                        "曼迪贴图补丁已安装在：\n{}\n\n是否从备份还原原版贴图？",
                         info.ttpf_path.display()
                     ))
                     .set_buttons(rfd::MessageButtons::YesNo)
@@ -209,15 +209,15 @@ fn run_gui() -> i32 {
                     match restore_original(&picked, |m| println!("  {m}")) {
                         Ok(()) => {
                             rfd::MessageDialog::new()
-                                .set_title("Restored Original Texture")
-                                .set_description("Original stock ttdb_peds_1_3.ttpf has been restored.")
+                                .set_title("已还原原版贴图")
+                                .set_description("已成功还原原版 ttdb_peds_1_3.ttpf。")
                                 .set_buttons(rfd::MessageButtons::Ok)
                                 .show();
                         }
                         Err(e) => {
                             rfd::MessageDialog::new()
                                 .set_level(rfd::MessageLevel::Error)
-                                .set_title("Restore Failed")
+                                .set_title("还原失败")
                                 .set_description(&e)
                                 .set_buttons(rfd::MessageButtons::Ok)
                                 .show();
@@ -227,9 +227,9 @@ fn run_gui() -> i32 {
                 }
             } else {
                 rfd::MessageDialog::new()
-                    .set_title("Already Patched")
+                    .set_title("已安装补丁")
                     .set_description(&format!(
-                        "Mandy's skin/areola patch is already installed at:\n{}",
+                        "曼迪贴图补丁已安装在：\n{}",
                         info.ttpf_path.display()
                     ))
                     .set_buttons(rfd::MessageButtons::Ok)
@@ -240,9 +240,9 @@ fn run_gui() -> i32 {
         PatchState::NotFound | PatchState::Unknown => {
             rfd::MessageDialog::new()
                 .set_level(rfd::MessageLevel::Error)
-                .set_title("Cannot Patch Folder")
+                .set_title("无法修补此目录")
                 .set_description(&format!(
-                    "{}\n\nPlease pick your the Xbox title game folder (the folder containing data\\ttdb\\peds\\ttdb_peds_1_3.ttpf).",
+                    "{}\n\n请选择正确的游戏目录（包含 data\\ttdb\\peds\\ttdb_peds_1_3.ttpf）。",
                     info.detail
                 ))
                 .set_buttons(rfd::MessageButtons::Ok)

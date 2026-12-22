@@ -51,15 +51,15 @@ impl CamMode {
 
     pub fn label(self) -> String {
         match self {
-            Self::Game => "Game Camera".to_string(),
-            Self::Orbit => "Scene Free Orbit".to_string(),
+            Self::Game => "游戏默认镜头".to_string(),
+            Self::Orbit => "自由环绕镜头".to_string(),
             Self::Actor0Pov => {
                 POV_LABELS
                     .lock()
                     .ok()
                     .filter(|l| !l.0.is_empty())
                     .map(|l| l.0.clone())
-                    .unwrap_or_else(|| "Jason POV".to_string())
+                    .unwrap_or_else(|| "杰森第一人称".to_string())
             }
             Self::Actor1Pov => {
                 POV_LABELS
@@ -67,9 +67,9 @@ impl CamMode {
                     .ok()
                     .filter(|l| !l.1.is_empty())
                     .map(|l| l.1.clone())
-                    .unwrap_or_else(|| "Mandy POV".to_string())
+                    .unwrap_or_else(|| "曼迪第一人称".to_string())
             }
-            Self::CinematicSide => "Cinematic Close-Up".to_string(),
+            Self::CinematicSide => "电影特写镜头".to_string(),
         }
     }
 }

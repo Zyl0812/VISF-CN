@@ -44,18 +44,18 @@ use crate::rva::{
 // ============================================================================
 
 const CLUB_INTERIORS: &[(u64, &str)] = &[
-    (0xA759_5277_6FFE_DEE3, "Jack of Hearts"),   // Jack of Hearts live CInteriorProxy arch_key
-    (0xCE36_ABD4_777C_722A, "Jack of Hearts"),   // NM19_CLB_1_BESPOKE metadata hash
-    (0xCB58_FA30_4711_DF48, "Delights Cabaret"), // TW10_04_STP_1_GFA_BESPOKE
+    (0xA759_5277_6FFE_DEE3, "红心杰克"),         // Jack of Hearts live CInteriorProxy arch_key
+    (0xCE36_ABD4_777C_722A, "红心杰克"),         // NM19_CLB_1_BESPOKE metadata hash
+    (0xCB58_FA30_4711_DF48, "愉悦夜总会"),       // TW10_04_STP_1_GFA_BESPOKE
     (0xB72C_8E35_42D5_07EE, "NINE1NINE"),        // DN03B_CLB_1_GFA_BESPOKE
-    (0x9121_A41E_2241_A178, "The Vault"),        // DN02B_CLB_1_GFA_BESPOKE
-    (0xD808_06E8_9B85_D648, "Doigt d'Or"),       // SB01_CLB_1_GFA_BESPOKE (VYB)
-    (0xED8C_B42A_1496_9AC2, "Doigt d'Or"),       // SB01_CLB_1_GFB_BESPOKE (VYB)
-    (0x24F6_09C7_F42C_B049, "Malibu Club"),      // INT_CLB_1_GFA_BESPOKE
-    (0x5A92_3C16_08FC_EFB5, "Vice Strip Club"),  // SS07_STP_1_GFA_BESPOKE
-    (0xD201_E42A_94E5_651A, "The Rusty Anchor"), // KY27B_BAR_1_GFA_BESPOKE
-    (0x6B62_551D_63C5_D931, "Thirty Wolf"),      // LO_LKL04_BAR_1_GFA_BESPOKE
-    (0x55ED_5E7D_9440_DA6C, "Jacob's Tavern"),   // NB_NRB01_BAR_1_GFA_BESPOKE
+    (0x9121_A41E_2241_A178, "金库夜店"),         // DN02B_CLB_1_GFA_BESPOKE
+    (0xD808_06E8_9B85_D648, "金指夜店"),         // SB01_CLB_1_GFA_BESPOKE (VYB)
+    (0xED8C_B42A_1496_9AC2, "金指夜店"),         // SB01_CLB_1_GFB_BESPOKE (VYB)
+    (0x24F6_09C7_F42C_B049, "马里布俱乐部"),     // INT_CLB_1_GFA_BESPOKE
+    (0x5A92_3C16_08FC_EFB5, "罪恶城脱衣舞俱乐部"), // SS07_STP_1_GFA_BESPOKE
+    (0xD201_E42A_94E5_651A, "生锈船锚酒吧"),     // KY27B_BAR_1_GFA_BESPOKE
+    (0x6B62_551D_63C5_D931, "三十狼酒吧"),       // LO_LKL04_BAR_1_GFA_BESPOKE
+    (0x55ED_5E7D_9440_DA6C, "雅各布酒馆"),       // NB_NRB01_BAR_1_GFA_BESPOKE
 ];
 
 /// Verified Shore Club exterior/interior proximity fallback (`common.rpf@132000`).
@@ -98,44 +98,44 @@ const FEMALE_HARD_REJECT_CLIPS: &[(&str, &str)] = &[
 ];
 
 const CLUB_ACCEPT_TOASTS: &[&str] = &[
-    "She's into you — she's leaving the club with you! Take her back to your place.",
-    "Smooth work! She's following you out of the club — head to your car or crib.",
-    "You charmed her right off the floor — lead her outside and take her home.",
+    "她对你动心了——正准备跟你离开夜店！带她回你住处吧。",
+    "漂亮！她正跟着你走出夜店——去开车或直接回安全屋吧。",
+    "你成功把她从舞池撩到手了——带她出去回家吧。",
 ];
 const STREET_ACCEPT_TOASTS: &[&str] = &[
-    "Smooth rizz! She's coming with you — take her back to your place (or find a quiet car/wall).",
-    "She's all yours — lead her to your car and head back to your crib.",
-    "Clean pickup! She's following you now — GPS set to your nearest safehouse.",
+    "搭讪成功！她愿意跟你走——带她回你住处（或找辆安静的车/墙边）。",
+    "她归你了——带她上车，回你住处吧。",
+    "完美撩到手！她正在跟着你——GPS 已导航至最近的安全屋。",
 ];
 const CLUB_REJECT_TOASTS: &[&str] = &[
-    "\"Not tonight, honey. Save the lines for someone else.\"",
-    "She rolls her eyes and waves you off across the club floor.",
-    "\"Nice try, big guy. I'm not leaving the club with you.\"",
-    "Rejected! She laughs you off and turns back to the music.",
+    "“今晚没兴趣，帅哥。留着这套话术去撩别人吧。”",
+    "她翻了个白眼，朝你挥手示意滚开。",
+    "“想法不错，大块头。但我可不会跟你离开夜店。”",
+    "被拒了！她嗤笑一声，转身继续跟着音乐摇摆。",
 ];
 const STREET_REJECT_TOASTS: &[&str] = &[
-    "\"Keep walking, pal. Not interested.\"",
-    "She scoffs, shakes her head, and brushes right past you.",
-    "\"Seriously? Try that line on someone else.\"",
-    "Curved! She waves you off and keeps moving down the block.",
+    "“走你的路吧，哥们。没兴趣。”",
+    "她冷哼一声摇了摇头，径直从你身边走了过去。",
+    "“认真的？这套搭讪词留给别人吧。”",
+    "吃闭门羹了！她挥手打发你，继续沿着街区走远。",
 ];
 const BOLD_REJECT_TOASTS: &[&str] = &[
-    "\"In your dreams, creep! Get lost!\"",
-    "She flips you off and walks straight away.",
-    "\"Way too forward. Back off!\"",
+    "“做梦去吧，变态！离我远点！”",
+    "她朝你竖起中指，头也不回地走了。",
+    "“太唐突了，给我滚开！”",
 ];
 
 const BOLD_NOT_YET_TOASTS: &[&str] = &[
-    "\"Wow. Try that again, slower.\"",
-    "\"Straight to that? You'll have to do better.\"",
+    "“哇哦。慢点，再重新说一遍。”",
+    "“上来就这么直接？你得再加把劲才行。”",
 ];
 const NOT_YET_TOASTS: &[&str] = &[
-    "\"Cute. But it's not going to be that easy.\"",
-    "\"Hm. Not sold yet. What else you got?\"",
-    "\"That line? Really? Okay, talk to me.\"",
+    "“挺可爱，但可没那么容易哦。”",
+    "“嗯……还没打动我。你还有什么招？”",
+    "“就这句？认真的？行吧，再聊聊看。”",
 ];
-const CHAT_RIGHT_TOASTS: &[&str] = &["She smiles. That landed.", "She laughs. Keep going.", "She steps a little closer."];
-const CHAT_WRONG_TOASTS: &[&str] = &["She looks away. Wrong move.", "\"Uh... okay.\" That didn't land.", "She checks her phone. You're losing her."];
+const CHAT_RIGHT_TOASTS: &[&str] = &["她笑了，这句话正中下怀。", "她被你逗笑了，继续保持。", "她朝你又靠近了一步。"];
+const CHAT_WRONG_TOASTS: &[&str] = &["她移开了视线。说错话了。", "“呃……好吧。”这句话冷场了。", "她低头看起了手机，你快失去机会了。"];
 
 /// One thing she says in the chat after a rejection. Her words hint at which reply fits.
 struct ChatLine {
@@ -146,64 +146,64 @@ struct ChatLine {
 
 const CHAT_LINES: &[ChatLine] = &[
     ChatLine {
-        her: c"\"Let me guess, you say that to every girl out here.\"",
-        right: c"\"Only the ones who'd call me out on it.\"",
-        wrong: c"\"Yeah, and it usually works.\"",
+        her: c"“我猜你对这里每个女孩都这么说吧。”",
+        right: c"“只对一眼就能识破我的女孩这么说。”",
+        wrong: c"“是啊，而且通常很管用。”",
     },
     ChatLine {
-        her: c"\"I've had a really long day. I'm not in the mood for games.\"",
-        right: c"\"Fair. Want to tell me about it?\"",
-        wrong: c"\"Come on, smile a little.\"",
+        her: c"“我今天累坏了，没心情玩套路。”",
+        right: c"“理解。想跟我聊聊今天怎么了吗？”",
+        wrong: c"“别这样嘛，笑一个呗。”",
     },
     ChatLine {
-        her: c"\"So what do you even do?\" She sounds actually curious.",
-        right: c"\"Odd jobs. Nothing I'd brag about.\"",
-        wrong: c"\"I'm kind of a big deal around here.\"",
+        her: c"“你平时到底是干嘛的？”她听起来真的有点好奇。",
+        right: c"“打打零工，没什么好吹嘘的。”",
+        wrong: c"“我在这一带也算是个大人物。”",
     },
     ChatLine {
-        her: c"\"Okay, make me laugh. You've got one shot.\"",
-        right: c"\"I practiced this in the mirror. It went better there.\"",
-        wrong: c"\"I'm not really the funny type.\"",
+        her: c"“行吧，逗我笑一下。你只有一次机会。”",
+        right: c"“我对着镜子练了半天，刚才明明演得更好的。”",
+        wrong: c"“我其实不太擅长讲笑话。”",
     },
     ChatLine {
-        her: c"She looks you up and down. \"You always dress like that?\"",
-        right: c"\"This is me making an effort.\"",
-        wrong: c"\"You're one to talk.\"",
+        her: c"她上下打量了你一番。“你平时都这么穿吗？”",
+        right: c"“这已经是我认真打扮后的样子了。”",
+        wrong: c"“你好意思说我？”",
     },
     ChatLine {
-        her: c"\"My friends are waiting for me, you know.\"",
-        right: c"\"Then I'll be quick. One minute, and you decide.\"",
-        wrong: c"\"Forget them, they can wait.\"",
+        her: c"“我朋友还在等我呢，你知道吧。”",
+        right: c"“那我长话短说。给我一分钟，去留你决定。”",
+        wrong: c"“管他们呢，让他们等着呗。”",
     },
     ChatLine {
-        her: c"\"My ex had that same confidence. Didn't end well.\"",
-        right: c"\"Then let's go slow. No pressure.\"",
-        wrong: c"\"Sounds like he couldn't handle you.\"",
+        her: c"“我前任也这么自信，最后结局可不太好。”",
+        right: c"“那咱们慢慢来，不给你任何压力。”",
+        wrong: c"“听起来是他驾驭不了你。”",
     },
     ChatLine {
-        her: c"\"I just moved here. I barely know the city.\"",
-        right: c"\"What made you pick Vice City?\"",
-        wrong: c"\"It's easy. Just stick with me.\"",
+        her: c"“我刚搬来这里，对这座城市还不熟。”",
+        right: c"“是什么让你决定搬来罪恶城的？”",
+        wrong: c"“简单得很，跟着我就行了。”",
     },
     ChatLine {
-        her: c"She tries not to smile. \"You don't give up, do you?\"",
-        right: c"\"Say the word and I'm gone. But you're smiling.\"",
-        wrong: c"\"Never. I always get what I want.\"",
+        her: c"她强忍着笑意。“你还真不轻言放弃啊？”",
+        right: c"“你一句话我立刻走，但你明明在笑呢。”",
+        wrong: c"“绝不。我想要的东西从来不会失手。”",
     },
     ChatLine {
-        her: c"\"I like people who do crazy stuff. You look kind of safe.\"",
-        right: c"\"Give me a day and I'll ruin that opinion.\"",
-        wrong: c"\"Safe is good. I'm in bed by ten.\"",
+        her: c"“我喜欢敢玩刺激的人，你看起来有点太乖了。”",
+        right: c"“给我一天时间，我保证颠覆你的印象。”",
+        wrong: c"“乖点挺好的，我十点就睡觉。”",
     },
     ChatLine {
-        her: c"\"I hate when guys only talk about themselves.\"",
-        right: c"\"Then your turn. What are you into?\"",
-        wrong: c"\"Same. Like this one time, I...\"",
+        her: c"“我最讨厌男生全程只顾着吹嘘自己。”",
+        right: c"“那换你说吧，你平时都喜欢做什么？”",
+        wrong: c"“我也是，就比如有一次我……”",
     },
     ChatLine {
-        her: c"\"You seem nervous.\" She says it kindly.",
-        right: c"\"A little. You're kind of intimidating.\"",
-        wrong: c"\"Me? Nervous? Please.\"",
+        her: c"“你好像有点紧张。”她温柔地说道。",
+        right: c"“有一点，你气场确实挺让人心跳加速的。”",
+        wrong: c"“我？紧张？拜托。”",
     },
 ];
 
@@ -248,10 +248,10 @@ impl FlirtDifficulty {
 
     pub const fn labels() -> &'static [&'static str] {
         &[
-            "Normal (40% Club / 50% Street Reject)",
-            "Easy (20% Club / 25% Street Reject)",
-            "Hard (60% Club / 70% Street Reject)",
-            "Always Yes (0% Rejection)",
+            "普通（夜店 40% / 街头 50% 拒绝）",
+            "简单（夜店 20% / 街头 25% 拒绝）",
+            "困难（夜店 60% / 街头 70% 拒绝）",
+            "必成功（0% 拒绝）",
         ]
     }
 }
@@ -307,7 +307,7 @@ pub fn detect_club_context(pos: Vec3) -> Option<&'static str> {
         }
     }
     if pos.dist_2d(SHORE_CLUB_CENTER) <= SHORE_CLUB_RADIUS_M && (pos.z - SHORE_CLUB_CENTER.z).abs() <= 10.0 {
-        return Some("Shore Club");
+        return Some("海岸俱乐部");
     }
     None
 }
@@ -456,9 +456,9 @@ impl Chat {
 
     fn title(&self) -> &'static CStr {
         match self.interest {
-            0 | 1 => c"INTEREST 1 / 4",
-            2 => c"INTEREST 2 / 4",
-            _ => c"INTEREST 3 / 4",
+            0 | 1 => c"好感度 1 / 4",
+            2 => c"好感度 2 / 4",
+            _ => c"好感度 3 / 4",
         }
     }
 
@@ -903,7 +903,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             crate::audio::request_ambient_speech(target, &[CTX_GREET_FRIENDLY]);
             let pool = if is_club { CLUB_ACCEPT_TOASTS } else { STREET_ACCEPT_TOASTS };
             let msg = pool[(roll as usize) % pool.len()];
-            let title = st.target_club.unwrap_or("VICE CITY FLIRT");
+            let title = st.target_club.unwrap_or("罪恶城搭讪");
             crate::undress::request_toast(&title.to_uppercase(), msg, 5.5);
             crate::haptics::trigger_accent_pulse(0.70);
             crate::trigger_pad_rumble_fallback(110, 120.0);
@@ -921,7 +921,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 (None, FlirtApproach::Bold) => BOLD_NOT_YET_TOASTS,
                 (None, _) => NOT_YET_TOASTS,
             };
-            crate::undress::request_toast("FLIRT", pool[(roll as usize) % pool.len()], 2.5);
+            crate::undress::request_toast("搭讪", pool[(roll as usize) % pool.len()], 2.5);
         } else {
             // Which button she was lost on says nothing about how hard Jason came on.
             let approach = FlirtApproach::Smooth;
@@ -947,7 +947,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 STREET_REJECT_TOASTS
             };
             let msg = pool[(roll as usize) % pool.len()];
-            let title = if is_club { "REJECTED AT THE CLUB" } else { "REJECTED" };
+            let title = if is_club { "夜店被拒" } else { "搭讪被拒" };
             crate::undress::request_toast(title, msg, 4.5);
         }
 
@@ -964,8 +964,8 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         FlirtPhase::Idle => {
             if st.candidate_ped != 0 && is_ped_live(st.candidate_ped) {
                 let lbl = match st.candidate_club {
-                    Some(club) => format!("Flirt ({club})"),
-                    None => "Flirt".to_string(),
+                    Some(club) => format!("搭讪（{club}）"),
+                    None => "搭讪".to_string(),
                 };
                 crate::prompt::set_flirt_prompt(Some(&lbl));
                 st.prompt_visible = true;
@@ -1027,8 +1027,8 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 }
                 if accepted && alive {
                     let display_name = match club {
-                        Some(_) => "Club Date",
-                        None => "Vice City Date",
+                        Some(_) => "夜店约会对象",
+                        None => "罪恶城约会对象",
                     };
                     // Keep protection active across handoff to `bootycall::request_adopt_live_companion`!
                     finish_cleanup_locked(&mut st, false);
@@ -1057,13 +1057,13 @@ mod tests {
 
     #[test]
     fn club_arch_keys_match_verified_interiors() {
-        assert_eq!(club_name_for_arch_key(0xA759_5277_6FFE_DEE3), Some("Jack of Hearts"));
-        assert_eq!(club_name_for_arch_key(0xCE36_ABD4_777C_722A), Some("Jack of Hearts"));
-        assert_eq!(club_name_for_arch_key(0xCB58_FA30_4711_DF48), Some("Delights Cabaret"));
+        assert_eq!(club_name_for_arch_key(0xA759_5277_6FFE_DEE3), Some("红心杰克"));
+        assert_eq!(club_name_for_arch_key(0xCE36_ABD4_777C_722A), Some("红心杰克"));
+        assert_eq!(club_name_for_arch_key(0xCB58_FA30_4711_DF48), Some("愉悦夜总会"));
         assert_eq!(club_name_for_arch_key(0xB72C_8E35_42D5_07EE), Some("NINE1NINE"));
-        assert_eq!(club_name_for_arch_key(0x9121_A41E_2241_A178), Some("The Vault"));
-        assert_eq!(club_name_for_arch_key(0xD808_06E8_9B85_D648), Some("Doigt d'Or"));
-        assert_eq!(club_name_for_arch_key(0x5A92_3C16_08FC_EFB5), Some("Vice Strip Club"));
+        assert_eq!(club_name_for_arch_key(0x9121_A41E_2241_A178), Some("金库夜店"));
+        assert_eq!(club_name_for_arch_key(0xD808_06E8_9B85_D648), Some("金指夜店"));
+        assert_eq!(club_name_for_arch_key(0x5A92_3C16_08FC_EFB5), Some("罪恶城脱衣舞俱乐部"));
         assert_eq!(club_name_for_arch_key(0), None);
         assert_eq!(club_name_for_arch_key(0x1234_5678), None);
     }

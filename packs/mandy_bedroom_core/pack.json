@@ -1,12 +1,12 @@
 {
   "id": "mandy_bedroom_core",
-  "name": "Billyy Bedroom Collection (11 Positions)",
+  "name": "Billyy 卧室核心合集（11 种）",
   "version": 1,
   "anchor_type": "bed",
   "stages": [
     {
       "id": "01_kiss_foreplay",
-      "label": "Standing Kiss & Foreplay",
+      "label": "站立拥吻前戏",
       "file": "01_kiss_foreplay.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -17,7 +17,7 @@
     },
     {
       "id": "02_kneel_oral",
-      "label": "Kneeling Oral",
+      "label": "跪姿口交",
       "file": "02_kneel_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -29,7 +29,7 @@
     },
     {
       "id": "03_missionary_slow",
-      "label": "Missionary (Slow)",
+      "label": "传教士（慢速）",
       "file": "03_missionary_slow.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -40,7 +40,7 @@
     },
     {
       "id": "04_missionary_fast",
-      "label": "Missionary (Fast)",
+      "label": "传教士（快速）",
       "file": "04_missionary_fast.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -51,7 +51,7 @@
     },
     {
       "id": "05_mating_press",
-      "label": "Mating Press",
+      "label": "深层种付压制",
       "file": "05_mating_press.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -62,7 +62,7 @@
     },
     {
       "id": "06_cowgirl",
-      "label": "Cowgirl",
+      "label": "女上位",
       "file": "06_cowgirl.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -73,7 +73,7 @@
     },
     {
       "id": "07_reverse_cowgirl",
-      "label": "Reverse Cowgirl",
+      "label": "逆女上位",
       "file": "07_reverse_cowgirl.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -84,7 +84,7 @@
     },
     {
       "id": "08_doggystyle_slow",
-      "label": "Doggystyle (Slow)",
+      "label": "后入（慢速）",
       "file": "08_doggystyle_slow.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -95,7 +95,7 @@
     },
     {
       "id": "09_doggystyle_fast",
-      "label": "Doggystyle (Fast)",
+      "label": "后入（快速）",
       "file": "09_doggystyle_fast.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -106,7 +106,7 @@
     },
     {
       "id": "10_spooning",
-      "label": "Spooning Embrace",
+      "label": "勺式相拥",
       "file": "10_spooning.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -117,7 +117,7 @@
     },
     {
       "id": "11_standing_face",
-      "label": "Standing Face-to-Face",
+      "label": "站立面对面",
       "file": "11_standing_face.panim",
       "loop": true,
       "default_speed": 1.0,

@@ -111,74 +111,74 @@ static PENDING_CHOICE: AtomicU8 = AtomicU8::new(CHOICE_NONE);
 
 /// Registers all native text labels for the Mandy kitchen choice modal via `bbc-mods`'s text lookup hook.
 pub fn register_labels() {
-    bbc_mods::pause_entries::set_label(TXT_KITCHEN_TITLE, Some(c"MANDY"));
+    bbc_mods::pause_entries::set_label(TXT_KITCHEN_TITLE, Some(c"曼迪"));
     bbc_mods::pause_entries::set_label(
         TXT_KITCHEN_BODY,
-        Some(c"Mandy opens the cigar box in the kitchen and leans in close. How do you want to spend time with her?"),
+        Some(c"曼迪在厨房打开雪茄盒并靠近了你。你想怎样和她共度时光？"),
     );
     bbc_mods::pause_entries::set_label(
         TXT_CRIB_BODY,
-        Some(c"Mandy leans in close at your place. How do you want to spend time with her?"),
+        Some(c"曼迪在你家靠近了你。你想怎样和她共度时光？"),
     );
-    bbc_mods::pause_entries::set_label(TXT_CHOICE_BIKINI, Some(c"Have Sex (Her Bikini)"));
-    bbc_mods::pause_entries::set_label(TXT_CHOICE_KEEP_OUTFIT, Some(c"Have Sex (Her Outfit)"));
-    bbc_mods::pause_entries::set_label(TXT_CHOICE_KEEP_OUTFITS_MALE, Some(c"Have Sex (Keep Outfits)"));
-    bbc_mods::pause_entries::set_label(TXT_CHOICE_NUDE, Some(c"Have Sex (Completely Nude)"));
-    bbc_mods::pause_entries::set_label(TXT_CHOICE_DECLINE, Some(c"Not Now"));
-    bbc_mods::pause_entries::set_label(TXT_ESCORT_TITLE, Some(c"FAPPAGES"));
+    bbc_mods::pause_entries::set_label(TXT_CHOICE_BIKINI, Some(c"亲密互动（保留比基尼）"));
+    bbc_mods::pause_entries::set_label(TXT_CHOICE_KEEP_OUTFIT, Some(c"亲密互动（保留原服装）"));
+    bbc_mods::pause_entries::set_label(TXT_CHOICE_KEEP_OUTFITS_MALE, Some(c"亲密互动（保留双方服装）"));
+    bbc_mods::pause_entries::set_label(TXT_CHOICE_NUDE, Some(c"亲密互动（全裸）"));
+    bbc_mods::pause_entries::set_label(TXT_CHOICE_DECLINE, Some(c"暂不"));
+    bbc_mods::pause_entries::set_label(TXT_ESCORT_TITLE, Some(c"FAPPAGES 伴游"));
     bbc_mods::pause_entries::set_label(
         TXT_ESCORT_BODY,
-        Some(c"She leans in close at your place. How do you want to spend time with her?"),
+        Some(c"对方在你家靠近了你。你想怎样共度时光？"),
     );
-    bbc_mods::pause_entries::set_label(TXT_STREET_TITLE, Some(c"STREET CLIENT"));
+    bbc_mods::pause_entries::set_label(TXT_STREET_TITLE, Some(c"街头客人"));
     bbc_mods::pause_entries::set_label(
         TXT_STREET_BODY,
-        Some(c"The driver rolls down his window and asks what you're offering. Set your rate:"),
+        Some(c"司机摇下车窗询问你提供的服务。请选择报价："),
     );
-    bbc_mods::pause_entries::set_label(TXT_STREET_KEEP_OUTFIT, Some(c"Car Session (Keep Outfit) - $200"));
-    bbc_mods::pause_entries::set_label(TXT_STREET_NAKED, Some(c"Car Session (Naked) - $350"));
-    bbc_mods::pause_entries::set_label(TXT_STREET_DECLINE, Some(c"Wave Him Off"));
-    bbc_mods::pause_entries::set_label(TXT_FLIRT_TITLE, Some(c"FLIRT"));
-    bbc_mods::pause_entries::set_label(TXT_FLIRT_BODY, Some(c"She catches your eye. How do you play it?"));
-    bbc_mods::pause_entries::set_label(TXT_FLIRT_SMOOTH, Some(c"Smooth Flirt (Safer)"));
-    bbc_mods::pause_entries::set_label(TXT_FLIRT_BOLD, Some(c"Bold Invite Home (Riskier)"));
-    bbc_mods::pause_entries::set_label(TXT_FLIRT_BACK, Some(c"Walk Away"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_TITLE, Some(c"THE JACK OF HEARTS"));
+    bbc_mods::pause_entries::set_label(TXT_STREET_KEEP_OUTFIT, Some(c"车内互动（保留服装）- $200"));
+    bbc_mods::pause_entries::set_label(TXT_STREET_NAKED, Some(c"车内互动（全裸）- $350"));
+    bbc_mods::pause_entries::set_label(TXT_STREET_DECLINE, Some(c"挥手拒绝"));
+    bbc_mods::pause_entries::set_label(TXT_FLIRT_TITLE, Some(c"搭讪"));
+    bbc_mods::pause_entries::set_label(TXT_FLIRT_BODY, Some(c"她注意到了你。你打算怎么做？"));
+    bbc_mods::pause_entries::set_label(TXT_FLIRT_SMOOTH, Some(c"温和搭讪（更稳妥）"));
+    bbc_mods::pause_entries::set_label(TXT_FLIRT_BOLD, Some(c"大胆邀回家（风险更高）"));
+    bbc_mods::pause_entries::set_label(TXT_FLIRT_BACK, Some(c"转身离开"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_TITLE, Some(c"红心杰克俱乐部"));
     bbc_mods::pause_entries::set_label(
         TXT_CLUB_CLOCKIN_BODY,
-        Some(c"Ready to clock in for your stripper shift? Choose your stage outfit:"),
+        Some(c"准备好打卡开始脱衣舞班次了吗？请选择登台服装："),
     );
-    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_LINGERIE, Some(c"Clock In (Stage Lingerie)"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_KEEP, Some(c"Clock In (Keep Current Outfit)"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_CANCEL, Some(c"Not Now"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_TITLE, Some(c"PRIVATE DANCE"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_LINGERIE, Some(c"打卡上班（舞台情趣内衣）"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_KEEP, Some(c"打卡上班（保持当前服装）"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_CLOCKIN_CANCEL, Some(c"暂不"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_TITLE, Some(c"私人热舞"));
     bbc_mods::pause_entries::set_label(
         TXT_CLUB_OFFER_BODY,
-        Some(c"Invite this patron to a VIP booth? Set your offer:"),
+        Some(c"邀请这位客人去 VIP 包厢？请选择报价："),
     );
-    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_LAP, Some(c"Standard Lap Dance - $150"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_VIP, Some(c"VIP Happy Ending - $400"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_CANCEL, Some(c"Never Mind"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_TITLE, Some(c"VIP BOOTH"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_LAP, Some(c"标准膝上舞 - $150"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_VIP, Some(c"VIP 特别服务 - $400"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_CANCEL, Some(c"算了"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_TITLE, Some(c"VIP 包厢"));
     bbc_mods::pause_entries::set_label(
         TXT_CLUB_UPSELL_BODY,
-        Some(c"He's hooked on your dance. Take it further right here in the VIP booth?"),
+        Some(c"他彻底迷上了你的热舞。要就在 VIP 包厢里更进一步吗？"),
     );
-    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_HAPPY, Some(c"Offer Happy Ending (+$250)"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_STRIP, Some(c"Strip / Tease Layer"));
-    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_CANCEL, Some(c"Keep Dancing"));
-    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_TITLE, Some(c"FAPPAGES — MY ESCORT LISTING"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_HAPPY, Some(c"提供特别服务 (+$250)"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_STRIP, Some(c"脱衣 / 挑逗"));
+    bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_CANCEL, Some(c"继续热舞"));
+    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_TITLE, Some(c"FAPPAGES — 我的伴游发布"));
     bbc_mods::pause_entries::set_label(
         TXT_LUCIA_LISTING_BODY,
-        Some(c"Manage your Lucia incall listing on Fappages. Clients will message you for private apartment pole shows, couch lap dances, and full VIP sessions."),
+        Some(c"管理卢西亚在 Fappages 上的上门接单信息。客人会联系你预约公寓钢管舞、沙发膝上舞和完整 VIP 服务。"),
     );
-    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_STD, Some(c"Go Online — Standard Rates ($250-$450)"));
-    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_VIP, Some(c"Go Online — VIP Rates ($400-$750)"));
-    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_PAUSE, Some(c"Pause My Listing (Offline)"));
-    bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_TITLE, Some(c"APARTMENT CLIENT"));
-    bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_CANCEL, Some(c"Not Now"));
-    bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_TITLE, Some(c"APARTMENT CLIENT"));
-    bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_CANCEL, Some(c"Not Now"));
+    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_STD, Some(c"上线接单 — 标准价位 ($250-$450)"));
+    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_VIP, Some(c"上线接单 — VIP 价位 ($400-$750)"));
+    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_PAUSE, Some(c"暂停发布（下线）"));
+    bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_TITLE, Some(c"公寓客人"));
+    bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_CANCEL, Some(c"暂不"));
+    bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_TITLE, Some(c"公寓客人"));
+    bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_CANCEL, Some(c"暂不"));
 }
 
 /// Maps a `UI_EVENT_CHANNEL_FEED` hash payload to a `KitchenChoice`.
@@ -228,9 +228,9 @@ pub fn open_companion_crib_choice_modal(display_name: &str, is_mandy: bool, is_m
     if let Ok(title) = std::ffi::CString::new(display_name.to_uppercase()) {
         bbc_mods::pause_entries::set_label(TXT_ESCORT_TITLE, Some(Box::leak(title.into_boxed_c_str())));
     }
-    let pronoun = if is_male_partner { "him" } else { "her" };
+    let pronoun = if is_male_partner { "他" } else { "她" };
     if let Ok(body) = std::ffi::CString::new(format!(
-        "{display_name} leans in close at your place. How do you want to spend time with {pronoun}?"
+        "{display_name} 在你家靠近了你。你想怎样和{pronoun}共度时光？"
     )) {
         bbc_mods::pause_entries::set_label(TXT_ESCORT_BODY, Some(Box::leak(body.into_boxed_c_str())));
     }
@@ -256,10 +256,10 @@ pub fn open_street_escort_modal(keep_outfit_usd: u32, naked_usd: u32) {
     if is_modal_open() {
         return;
     }
-    if let Ok(a) = std::ffi::CString::new(format!("Car Session (Keep Outfit) - ${keep_outfit_usd}")) {
+    if let Ok(a) = std::ffi::CString::new(format!("车内互动（保留服装）- ${keep_outfit_usd}")) {
         bbc_mods::pause_entries::set_label(TXT_STREET_KEEP_OUTFIT, Some(Box::leak(a.into_boxed_c_str())));
     }
-    if let Ok(o) = std::ffi::CString::new(format!("Car Session (Naked) - ${naked_usd}")) {
+    if let Ok(o) = std::ffi::CString::new(format!("车内互动（全裸）- ${naked_usd}")) {
         bbc_mods::pause_entries::set_label(TXT_STREET_NAKED, Some(Box::leak(o.into_boxed_c_str())));
     }
     PENDING_CHOICE.store(CHOICE_NONE, Ordering::Release);
@@ -284,34 +284,34 @@ pub fn open_flirt_choice_modal(is_club: bool, club_name: Option<&str>) {
         return;
     }
     let title_cstr: &'static std::ffi::CStr = match (is_club, club_name) {
-        (true, Some("Jack of Hearts")) => c"JACK OF HEARTS",
-        (true, Some("Delights Cabaret")) => c"DELIGHTS CABARET",
-        (true, Some("NINE1NINE")) => c"NINE1NINE",
-        (true, Some("The Vault")) => c"THE VAULT",
-        (true, Some("Doigt d'Or")) => c"DOIGT D'OR",
-        (true, Some("Malibu Club")) => c"MALIBU CLUB",
-        (true, Some("Vice Strip Club")) => c"VICE STRIP CLUB",
-        (true, Some("Shore Club")) => c"SHORE CLUB",
-        (true, Some("The Rusty Anchor")) => c"THE RUSTY ANCHOR",
-        (true, Some("Thirty Wolf")) => c"THIRTY WOLF",
-        (true, Some("Jacob's Tavern")) => c"JACOB'S TAVERN",
-        (true, _) => c"CLUB FLIRT",
-        (false, _) => c"VICE CITY FLIRT",
+        (true, Some("Jack of Hearts" | "红心杰克")) => c"红心杰克俱乐部",
+        (true, Some("Delights Cabaret" | "愉悦夜总会")) => c"愉悦夜总会",
+        (true, Some("NINE1NINE")) => c"NINE1NINE 夜店",
+        (true, Some("The Vault" | "金库夜店")) => c"金库夜店",
+        (true, Some("Doigt d'Or" | "金指夜店")) => c"金指夜店",
+        (true, Some("Malibu Club" | "马里布俱乐部")) => c"马里布俱乐部",
+        (true, Some("Vice Strip Club" | "罪恶城脱衣舞俱乐部")) => c"罪恶城脱衣舞俱乐部",
+        (true, Some("Shore Club" | "海岸俱乐部")) => c"海岸俱乐部",
+        (true, Some("The Rusty Anchor" | "生锈船锚酒吧")) => c"生锈船锚酒吧",
+        (true, Some("Thirty Wolf" | "三十狼酒吧")) => c"三十狼酒吧",
+        (true, Some("Jacob's Tavern" | "雅各布酒馆")) => c"雅各布酒馆",
+        (true, _) => c"夜店搭讪",
+        (false, _) => c"罪恶城街头搭讪",
     };
     let body_cstr: &'static std::ffi::CStr = if is_club {
-        c"She catches your eye across the club floor. How do you make your move?"
+        c"她在夜店舞池对面注意到了你。你打算怎么出击？"
     } else {
-        c"You catch her eye on the street. Shoot your shot:"
+        c"你在街上吸引了她的目光。准备怎么搭讪？"
     };
     let smooth_cstr: &'static std::ffi::CStr = if is_club {
-        c"Smooth Line — Offer a Drink & Invite Her Out"
+        c"温和套近乎 — 请喝一杯并约她出去"
     } else {
-        c"Smooth Compliment — Spit Game & Invite Her"
+        c"礼貌夸赞 — 轻松调情并邀约"
     };
     let bold_cstr: &'static std::ffi::CStr = if is_club {
-        c"Bold Move — Ask to Take Her Straight Home"
+        c"大胆直球 — 直接邀她回你家"
     } else {
-        c"Bold Move — Invite Her Straight Back to Yours"
+        c"大胆直球 — 直接带她回你住处"
     };
     bbc_mods::pause_entries::set_label(TXT_FLIRT_TITLE, Some(title_cstr));
     bbc_mods::pause_entries::set_label(TXT_FLIRT_BODY, Some(body_cstr));
@@ -385,10 +385,10 @@ pub fn open_club_offer_modal(lap_usd: u32, vip_usd: u32) {
     if is_modal_open() {
         return;
     }
-    if let Ok(a) = std::ffi::CString::new(format!("Standard Lap Dance - ${lap_usd}")) {
+    if let Ok(a) = std::ffi::CString::new(format!("标准膝上舞 - ${lap_usd}")) {
         bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_LAP, Some(Box::leak(a.into_boxed_c_str())));
     }
-    if let Ok(o) = std::ffi::CString::new(format!("VIP Happy Ending - ${vip_usd}")) {
+    if let Ok(o) = std::ffi::CString::new(format!("VIP 特别服务 - ${vip_usd}")) {
         bbc_mods::pause_entries::set_label(TXT_CLUB_OFFER_VIP, Some(Box::leak(o.into_boxed_c_str())));
     }
     PENDING_CHOICE.store(CHOICE_NONE, Ordering::Release);
@@ -410,7 +410,7 @@ pub fn open_club_upsell_modal(bonus_usd: u32, strip_label: &str) {
     if is_modal_open() {
         return;
     }
-    if let Ok(a) = std::ffi::CString::new(format!("Offer Happy Ending (+${bonus_usd})")) {
+    if let Ok(a) = std::ffi::CString::new(format!("提供特别服务 (+${bonus_usd})")) {
         bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_HAPPY, Some(Box::leak(a.into_boxed_c_str())));
     }
     if let Ok(o) = std::ffi::CString::new(strip_label) {
@@ -436,7 +436,7 @@ pub fn open_lucia_listing_modal(status_summary: &str) {
         return;
     }
     if let Ok(b) = std::ffi::CString::new(format!(
-        "Current status: {status_summary}. Choose your Fappages incall rates or pause incoming requests:"
+        "当前状态：{status_summary}。选择你的 Fappages 上门价位，或暂停接单："
     )) {
         bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_BODY, Some(Box::leak(b.into_boxed_c_str())));
     }
@@ -464,19 +464,19 @@ pub fn open_incall_couch_modal(client_name: &str, rate_usd: u32, already_paid_ba
         bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_TITLE, Some(Box::leak(t.into_boxed_c_str())));
     }
     if let Ok(b) = std::ffi::CString::new(format!(
-        "{client_name} is ready on your couch. Give him a private lap dance or jump straight into a full VIP session:"
+        "{client_name} 已在你的沙发上准备好。要为他跳一段私人膝上舞，还是直接开始完整 VIP 服务？"
     )) {
         bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_BODY, Some(Box::leak(b.into_boxed_c_str())));
     }
     let lap_str = if already_paid_base {
-        "Give Private Lap Dance (Bonus Show)".to_owned()
+        "跳一段私人膝上舞（加演）".to_owned()
     } else {
-        format!("Give Private Lap Dance (+${rate_usd})")
+        format!("跳一段私人膝上舞 (+${rate_usd})")
     };
     let vip_str = if already_paid_base {
-        format!("Full VIP Session — VISF (+${upsell_usd} Upsell)")
+        format!("完整 VIP 互动 — VISF (+${upsell_usd} 加钟)")
     } else {
-        format!("Full VIP Session — VISF (+${rate_usd})")
+        format!("完整 VIP 互动 — VISF (+${rate_usd})")
     };
     if let Ok(l) = std::ffi::CString::new(lap_str) {
         bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_LAP, Some(Box::leak(l.into_boxed_c_str())));
@@ -511,19 +511,19 @@ pub fn open_incall_standing_modal(client_name: &str, rate_usd: u32, already_paid
         bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_TITLE, Some(Box::leak(t.into_boxed_c_str())));
     }
     if let Ok(b) = std::ffi::CString::new(format!(
-        "{client_name} is ready for a private show at your place. Twerk & strip for cash tips, or start a full VIP session:"
+        "{client_name} 正期待你在家里来场私人表演。要电臀脱衣舞赚小费，还是直接开始完整 VIP 服务？"
     )) {
         bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_BODY, Some(Box::leak(b.into_boxed_c_str())));
     }
     let dance_str = if already_paid_base {
-        "Private Twerk & Strip Show (+3D Tips)".to_owned()
+        "私人电臀脱衣秀（+3D 小费）".to_owned()
     } else {
-        format!("Private Twerk & Strip Show (+${rate_usd} + Tips)")
+        format!("私人电臀脱衣秀 (+${rate_usd} + 小费)")
     };
     let vip_str = if already_paid_base {
-        format!("Full VIP Session — VISF (+${upsell_usd} Upsell)")
+        format!("完整 VIP 互动 — VISF (+${upsell_usd} 加钟)")
     } else {
-        format!("Full VIP Session — VISF (+${rate_usd})")
+        format!("完整 VIP 互动 — VISF (+${rate_usd})")
     };
     if let Ok(d) = std::ffi::CString::new(dance_str) {
         bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_DANCE, Some(Box::leak(d.into_boxed_c_str())));

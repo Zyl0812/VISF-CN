@@ -1,12 +1,12 @@
 {
   "id": "crib_couch",
-  "name": "Crib Couch & Sofa Pack (10 Positions)",
+  "name": "安全屋沙发动作包（10 种）",
   "version": 1,
   "anchor_type": "couch",
   "stages": [
     {
       "id": "01_sofa_oral",
-      "label": "Sofa Oral",
+      "label": "沙发口交",
       "file": "01_sofa_oral.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -25,7 +25,7 @@
     },
     {
       "id": "02_sofa_cowgirl_slow",
-      "label": "Sofa Cowgirl (Slow)",
+      "label": "沙发女上位（慢速）",
       "file": "02_sofa_cowgirl_slow.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -44,7 +44,7 @@
     },
     {
       "id": "03_sofa_cowgirl_fast",
-      "label": "Sofa Cowgirl (Fast)",
+      "label": "沙发女上位（快速）",
       "file": "03_sofa_cowgirl_fast.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -63,7 +63,7 @@
     },
     {
       "id": "04_sofa_reverse_cg",
-      "label": "Sofa Reverse Cowgirl",
+      "label": "沙发逆女上位",
       "file": "04_sofa_reverse_cg.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -82,7 +82,7 @@
     },
     {
       "id": "05_sofa_leg_up",
-      "label": "Sofa Leg-Up Ride",
+      "label": "沙发抬腿骑乘",
       "file": "05_sofa_leg_up.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -101,7 +101,7 @@
     },
     {
       "id": "06_couch_behind",
-      "label": "Couch From Behind",
+      "label": "沙发后入",
       "file": "06_couch_behind.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -120,7 +120,7 @@
     },
     {
       "id": "07_couch_sitting_slow",
-      "label": "Couch Sitting (Slow)",
+      "label": "沙发坐姿（慢速）",
       "file": "07_couch_sitting_slow.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -139,7 +139,7 @@
     },
     {
       "id": "08_couch_sitting_fast",
-      "label": "Couch Sitting (Fast)",
+      "label": "沙发坐姿（快速）",
       "file": "08_couch_sitting_fast.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -158,7 +158,7 @@
     },
     {
       "id": "09_couch_sideways",
-      "label": "Couch Sideways",
+      "label": "沙发侧卧",
       "file": "09_couch_sideways.panim",
       "loop": true,
       "default_speed": 1.0,
@@ -177,7 +177,7 @@
     },
     {
       "id": "10_couch_lap_ride",
-      "label": "Couch Lap Ride",
+      "label": "沙发跨坐骑乘",
       "file": "10_couch_lap_ride.panim",
       "loop": true,
       "default_speed": 1.0,
