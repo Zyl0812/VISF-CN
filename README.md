@@ -1,6 +1,46 @@
 # VISF-CN — VISF 完整简体中文汉化版 (WIP)
 
-> **简体中文汉化说明：** 本仓库 Fork 自 [`fxceless/VISF`](https://github.com/fxceless/VISF)，已完成全模块简体中文本地化，涵盖暂停菜单「模组设置」、按键绑定菜单、全部原生弹窗与操作提示、场景状态提示与镜头名称、夜店/街头搭讪多轮对话、陌生人通讯录、通讯录与 WhatUp! 聊天、Fappages 伴游（男女伴游及卢西亚接单模式）、Pester 交友（50 女 + 12 男档案与对话）、红心杰克脱衣舞俱乐部打工与 VIP 包厢、街头伴游与钢管舞/电臀舞、全部 15 个动作包（142 个姿势名）以及配套贴图补丁工具 GUI。所有动作包阶段分类与语音情绪识别均已适配中文标签并通过全套单元测试。
+> **简体中文汉化说明：** 本仓库 Fork 自 [`fxceless/VISF`](https://github.com/fxceless/VISF)，已完成全模块简体中文本地化，涵盖暂停菜单「模组设置」、按键绑定菜单、全部原生弹窗与操作提示、场景状态提示与镜头名称、夜店/街头搭讪多轮对话、陌生人通讯录、通讯录与 WhatUp! 聊天、Fappages 伴游（男女伴游及卢西亚接单模式）、Pester 交友（50 女 + 12 男档案与对话）、红心杰克脱衣舞俱乐部打工与 VIP 包厢、街头伴游与钢管舞/电臀舞、全部 15 个动作包（142 个姿势名）以及配套贴图补丁工具 GUI。
+>
+> **额外体验优化：** 在 **ESC → 模组设置 → 亲密互动 →「Fappages 客人预约推送」** 中新增可保存至 `mods.ini` 的三态设置（`打开` / `只关闭弹窗（默认，保留手机手动接单）` / `关闭`），解决操控卢西亚时频繁弹出客人预约提示的问题。
+
+## 快速安装（中文版）
+
+> [!WARNING]
+> **请勿使用上游 `fxceless/bbc-mods` 的 `BBC Mod Manager` 覆盖安装**，否则会被替换回英文版。请直接从本仓库 **[Releases](https://github.com/Zyl0812/VISF-CN/releases)** 下载，或从本仓库源码编译。
+
+### 方式一：直接下载预编译包（推荐，无需 Rust 环境）
+
+1. 前往本仓库 **[Releases](https://github.com/Zyl0812/VISF-CN/releases)** 下载 **`VISF-CN-v0.1.25.zip`**（自带通用加载器 `xinput1_4.dll`、内置暂停菜单「模组设置」与完整汉化 VISF 的 `bbc_mods.dll`，以及全部 15 个已汉化动作包）。
+2. 按你使用的运行器解压部署：
+   - **VODKA（扁平目录，含 `vodka.exe`）：**
+     - 将压缩包内 `bin\xinput1_4.dll` 和 `bin\bbc_mods.dll` 复制到 `vodka.exe` 所在同级目录；
+     - 将压缩包内 `mods\intimacy\packs\...` 复制到 `vodka.exe` 同级目录的 `mods\intimacy\packs\`。
+   - **LARP（标准目录，含 `bin\larp.exe`）：**
+     - 直接解压到 LARP 根目录，确保形成 `bin\xinput1_4.dll`、`bin\bbc_mods.dll`、`mods\intimacy\packs\...`（不要替换 `bin\larp.exe`）。
+3. **可选贴图补丁（同 Release 页面下载中文版 GUI）：**
+   - **`Pester-UI-Patcher.exe`**：为 Pester 交友添加 50 张角色头像及 Pester / Fappages 手机图标；
+   - **`Mandy-Areola-Patcher.exe`**：修补曼迪胸部原版贴图。
+4. 启动游戏，按 **ESC → 模组设置 → 亲密互动**，打开 **「亲密互动框架」**（或在 `mods.ini` 中写入 `intimacy.enabled = 1`）即可生效。
+
+### 方式二：从本仓库源码编译安装（适用于已安装 Rust 工具链的环境）
+
+```powershell
+# 1. 编译加载器与核心本体（均内置中文「模组设置」界面）
+cargo build --release --manifest-path loader/Cargo.toml
+cargo build --release --manifest-path payload/Cargo.toml
+
+# 2. 部署产物：
+# - loader/target/release/xinput1_4.dll  -> VODKA 根目录 或 LARP\bin\
+# - payload/target/release/bbc_mods.dll  -> VODKA 根目录 或 LARP\bin\
+# - packs\*                              -> <运行器根目录>\mods\intimacy\packs\*
+
+# 3. （可选）编译中文版贴图补丁工具：
+cargo build --release --manifest-path tools/pester-ui-patcher/Cargo.toml
+cargo build --release --manifest-path tools/mandy-areola-patcher/Cargo.toml
+```
+
+> **与其他模组的兼容性提示：** 本仓库为 VISF 独立版，`bbc_mods.dll` 仅包含「模组设置」与「亲密互动（VISF）」。如果此前装过 `fxceless/bbc-mods` 多模组合一包，替换 `bbc_mods.dll` 前建议先备份旧文件；独立 `.asi` 插件（如 `mods\vi-char-swap.asi`）可正常共存不受影响。
 
 ---
 
@@ -149,21 +189,16 @@ Both texture patches modify **only** specific unused/target chunks inside your o
 
 ## Installation
 
-### Option 1: Via BBC Mod Manager (Recommended)
+> 请优先使用本页面顶部的 **[快速安装（中文版）](#快速安装中文版)**，直接从 **[Zyl0812/VISF-CN Releases](https://github.com/Zyl0812/VISF-CN/releases)** 下载中文预编译包或从本仓库源码编译。
 
-1. Download **`BBC-Mod-Manager.exe`** (`v0.3.16+`) from **[fxceless/bbc-mods Releases](https://github.com/fxceless/bbc-mods/releases)**.
-2. In Step 1, pick **VODKA** or **LARP** (BBC Mod Manager auto-detects both and lets you switch in 1 click) and click **Install** — this installs the universal DLL loader, VISF, and both `.panim` animation packs into the exact layout for VODKA or LARP automatically.
-3. Open the **Mods** tab → **VISF (VI Sex Framework — WIP)** → turn on **Intimacy Framework**, then click **Apply Pester & Fappages UI Art Patch** and **Apply Mandy Areola Patch** right on the same tab (auto-detects your the Xbox title folder from `launcher-config.json` on VODKA or `game-dir.txt` on LARP).
-4. Click **Play** (or **Open VODKA** on VODKA to launch `vodka-launcher.exe`).
+### Standalone Manual Install (VISF-CN)
 
-### Option 2: Standalone Manual Install (VISF Only — Zero Other Mods)
-
-1. Download **`VISF-v0.1.25-wip.zip`** from **[VISF Releases](../../releases)**. The ZIP includes everything needed for Strangers.
-2. Extract **`VISF-v0.1.25-wip.zip`** into your compatibility layer folder:
-   - **VODKA (flat layout):** place `xinput1_4.dll` and `bbc_mods.dll` next to `vodka.exe` in your VODKA root folder, and keep `mods\intimacy\packs\...` in the VODKA root folder (or use **BBC Mod Manager** to install automatically).
+1. Download **`VISF-CN-v0.1.25.zip`** from **[VISF-CN Releases](https://github.com/Zyl0812/VISF-CN/releases)**. The ZIP includes `xinput1_4.dll`, `bbc_mods.dll` (with native Chinese **模组设置** pause screen + VISF), and all 15 translated `.panim` packs.
+2. Extract **`VISF-CN-v0.1.25.zip`** into your compatibility layer folder:
+   - **VODKA (flat layout):** place `bin\xinput1_4.dll` and `bin\bbc_mods.dll` next to `vodka.exe` in your VODKA root folder, and copy `mods\intimacy\packs\...` into the VODKA root folder.
    - **LARP:** extract directly into your LARP root folder (`bin\xinput1_4.dll`, `bin\bbc_mods.dll`, `mods\intimacy\packs\...` — never replaces `bin\larp.exe`).
-3. Optional for other features — download and run **`Pester-UI-Patcher.exe`** for Pester portraits and Pester & Fappages icons, or **`Mandy-Areola-Patcher.exe`** for Mandy's skin texture.
-4. Launch the Xbox title, open **Pause Menu → Mod Settings → Intimacy**, and toggle **Intimacy Framework** ON (or set `intimacy.enabled=1` in `mods.ini`).
+3. Optional — download and run **`Pester-UI-Patcher.exe`** for Pester portraits & Pester/Fappages icons, or **`Mandy-Areola-Patcher.exe`** for Mandy's skin texture.
+4. Launch the title, open **ESC → 模组设置 → 亲密互动**, and toggle **亲密互动框架** ON (or set `intimacy.enabled = 1` in `mods.ini`).
 
 ---
 
